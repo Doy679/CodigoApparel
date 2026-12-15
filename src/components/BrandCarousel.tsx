@@ -37,12 +37,12 @@ export function BrandCarousel() {
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
             <div className="relative w-full flex items-center justify-center">
               {/* Large Ghost Background Text */}
-              <h3 className="text-[120px] md:text-[240px] font-black italic tracking-tighter text-transparent [webkit-text-stroke:1px_rgba(255,255,255,0.05)] uppercase leading-none absolute select-none pointer-events-none whitespace-nowrap z-0">
+              <h3 className="text-[120px] md:text-[240px] font-display font-black italic tracking-tighter text-transparent [webkit-text-stroke:1px_rgba(255,255,255,0.05)] uppercase leading-none absolute select-none pointer-events-none whitespace-nowrap z-0">
                 {slide.title}
               </h3>
 
               {/* Main Foreground Text */}
-              <h3 className="text-5xl md:text-8xl font-black italic tracking-tighter text-white uppercase leading-none relative z-10 animate-slide-up">
+              <h3 className="text-5xl md:text-8xl font-display font-black italic tracking-tighter text-white uppercase leading-none relative z-10 animate-slide-up">
                 {slide.title}
               </h3>
             </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/Button";
+import { FIELD_LABEL } from "@/components/ui/Field";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Zap, ShoppingBag } from "lucide-react";
 import Image from "next/image";
@@ -69,10 +71,12 @@ export default function QuickViewModal({ product, isOpen, onClose }: QuickViewMo
             className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl max-h-[90vh] bg-white z-[101] overflow-hidden flex flex-col md:flex-row shadow-2xl"
           >
             <button
+              type="button"
+              aria-label="Close quick view"
               onClick={closeModal}
-              className="absolute top-4 right-4 z-10 p-2 bg-white text-black hover:bg-neutral-100 transition-colors border border-neutral-200"
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center border border-neutral-200 bg-white text-black transition-colors hover:bg-neutral-100"
             >
-              <X size={20} />
+              <X size={20} aria-hidden="true" />
             </button>
 
             <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto">
@@ -99,10 +103,10 @@ export default function QuickViewModal({ product, isOpen, onClose }: QuickViewMo
 
             <div className="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto flex flex-col">
               <div className="mb-auto">
-                <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-widest mb-2">
+                <p className="mb-2 text-2xs font-bold uppercase tracking-widest text-neutral-500">
                   {product.category}
                 </p>
-                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic leading-none mb-4">
+                <h2 className="text-3xl md:text-5xl font-display font-black uppercase tracking-tighter italic leading-none mb-4">
                   {product.name}
                 </h2>
                 <p className="text-xl font-bold tracking-tight mb-8">
@@ -117,7 +121,7 @@ export default function QuickViewModal({ product, isOpen, onClose }: QuickViewMo
                     {product.details.map((detail, index) => (
                       <li
                         key={index}
-                        className="text-[10px] text-neutral-500 font-black uppercase tracking-[0.1em] flex items-center gap-2"
+                        className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.1em] text-neutral-500"
                       >
                         <div className="w-1.5 h-1.5 bg-black" />
                         {detail}
@@ -128,22 +132,22 @@ export default function QuickViewModal({ product, isOpen, onClose }: QuickViewMo
 
                 {product.sizes && product.sizes.length > 0 && (
                   <div className="mb-8">
-                    <p className="text-[10px] font-black uppercase tracking-widest mb-3">
-                      Select Size
-                    </p>
+                    <p className={`${FIELD_LABEL} mb-3`}>Select Size</p>
                     <div className="flex flex-wrap gap-2">
                       {product.sizes.map((size) => {
                         const isOutOfStock =
                           product.stockPerSize && product.stockPerSize[size] === 0;
                         return (
                           <button
+                            type="button"
                             key={size}
+                            aria-pressed={selectedSize === size}
                             onClick={() => {
                               if (isOutOfStock) return;
                               setSelectedSize(size);
                             }}
                             disabled={isOutOfStock}
-                            className={`w-12 h-12 flex items-center justify-center text-[10px] font-black uppercase tracking-widest transition-all border-2 ${
+                            className={`w-12 h-12 flex items-center justify-center text-xs font-black uppercase transition-all border-2 ${
                               isOutOfStock
                                 ? "border-neutral-100 text-neutral-300 bg-neutral-50 cursor-not-allowed line-through"
                                 : selectedSize === size
@@ -160,21 +164,15 @@ export default function QuickViewModal({ product, isOpen, onClose }: QuickViewMo
                 )}
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-8 border-t border-neutral-100">
-                <button
-                  onClick={handleAddToCart}
-                  className="flex-1 bg-white border-2 border-black text-black py-4 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-neutral-50 transition-all flex items-center justify-center gap-2 cursor-pointer group"
-                >
-                  <ShoppingBag size={16} className="group-hover:scale-110 transition-transform" />
+              <div className="flex flex-col gap-3 border-t border-neutral-200 pt-8">
+                <Button variant="secondary" onClick={handleAddToCart} className="w-full">
+                  <ShoppingBag size={16} aria-hidden="true" />
                   Add to Cart
-                </button>
-                <button
-                  onClick={handleBuyNow}
-                  className="flex-1 bg-black text-white py-4 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-neutral-800 transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Zap size={16} className="fill-white" />
+                </Button>
+                <Button onClick={handleBuyNow} className="w-full">
+                  <Zap size={16} aria-hidden="true" className="fill-current" />
                   Buy Now
-                </button>
+                </Button>
               </div>
             </div>
           </motion.div>

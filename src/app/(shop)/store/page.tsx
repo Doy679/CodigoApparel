@@ -1,10 +1,12 @@
 "use client";
 
+import { useMemo, useState } from "react";
+import ProductList from "@/components/ProductList";
+import { Button } from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import { Page, PageLoading } from "@/components/ui/Page";
+import PageHeader from "@/components/ui/PageHeader";
 import { useProducts } from "@/hooks/useProducts";
-import ProductCard from "@/components/ProductCard";
-import { useState, useMemo } from "react";
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 
 export default function StorePage() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -19,62 +21,35 @@ export default function StorePage() {
   }, [activeCategory, products]);
 
   if (loading) {
-    return <div className="min-h-screen bg-white pt-32 pb-24 text-center">Loading...</div>;
+    return <PageLoading />;
   }
 
   return (
-    <div className="min-h-screen bg-white pt-32 pb-24">
-      <div className="container mx-auto px-4 md:px-8">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest hover:text-neutral-500 transition-colors mb-12"
-        >
-          <ArrowLeft size={14} />
-          Back to selection
-        </Link>
-
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-          <div className="space-y-4">
-            <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter italic leading-none">
-              The Store
-            </h1>
-            <div className="w-16 h-1 bg-black"></div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-neutral-400">
-              Decoding style, one piece at a time.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-3 text-[10px] font-black uppercase tracking-widest transition-all ${
-                  activeCategory === cat
-                    ? "bg-black text-white"
-                    : "bg-white text-black border border-neutral-100 hover:border-black"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+    <Page>
+      <PageHeader
+        title="The Store"
+        intro="Decoding style, one piece at a time."
+        back={{ href: "/", label: "Back to home" }}
+      >
+        <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <Button
+              key={cat}
+              variant={activeCategory === cat ? "primary" : "secondary"}
+              aria-pressed={activeCategory === cat}
+              onClick={() => setActiveCategory(cat)}
+            >
+              {cat}
+            </Button>
           ))}
         </div>
+      </PageHeader>
 
-        {filteredProducts.length === 0 && (
-          <div className="py-24 text-center">
-            <p className="text-sm font-bold uppercase tracking-widest text-neutral-400">
-              No products found in this category.
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
+      {filteredProducts.length === 0 ? (
+        <EmptyState title="No products found in this category." />
+      ) : (
+        <ProductList products={filteredProducts} />
+      )}
+    </Page>
   );
 }

@@ -6,6 +6,8 @@ export interface Product {
   category: string;
   hoverImage?: string;
   isNew?: boolean;
+  /** Shown in the Best Sellers row. No product is flagged yet, so that row stays hidden. */
+  isBestSeller?: boolean;
   isPremium?: boolean;
   description: string;
   details: string[];
@@ -80,7 +82,7 @@ export const products: Product[] = [
   },
   {
     id: "4",
-    name: "C • BLACK ACID WASH 01",
+    name: "C • Black Acid Wash 01",
     price: 799.0,
     category: "Tops",
     image: "/images/products/C-AW-01.jpg",

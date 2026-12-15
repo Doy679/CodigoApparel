@@ -9,11 +9,11 @@ export default function TextMarquee() {
         <div className="flex animate-marquee gap-6 items-center pr-6">
           {[...Array(12)].map((_, i) => (
             <div key={i} className="flex items-center gap-6">
-              <span className="text-4xl md:text-5xl lg:text-[4rem] font-black uppercase italic tracking-tighter text-white">
+              <span className="text-4xl md:text-5xl lg:text-6xl font-display font-black uppercase italic tracking-tighter text-white">
                 {MARQUEE_PHRASE}
               </span>
               <span
-                className="text-4xl md:text-5xl lg:text-[4rem] font-black uppercase italic tracking-tighter text-transparent"
+                className="text-4xl md:text-5xl lg:text-6xl font-display font-black uppercase italic tracking-tighter text-transparent"
                 style={{ WebkitTextStroke: "1px rgba(255,255,255,0.5)" }}
               >
                 {MARQUEE_PHRASE}
@@ -24,11 +24,11 @@ export default function TextMarquee() {
         <div className="flex animate-marquee gap-6 items-center pr-6" aria-hidden="true">
           {[...Array(12)].map((_, i) => (
             <div key={`clone-${i}`} className="flex items-center gap-6">
-              <span className="text-4xl md:text-5xl lg:text-[4rem] font-black uppercase italic tracking-tighter text-white">
+              <span className="text-4xl md:text-5xl lg:text-6xl font-display font-black uppercase italic tracking-tighter text-white">
                 {MARQUEE_PHRASE}
               </span>
               <span
-                className="text-4xl md:text-5xl lg:text-[4rem] font-black uppercase italic tracking-tighter text-transparent"
+                className="text-4xl md:text-5xl lg:text-6xl font-display font-black uppercase italic tracking-tighter text-transparent"
                 style={{ WebkitTextStroke: "1px rgba(255,255,255,0.5)" }}
               >
                 {MARQUEE_PHRASE}

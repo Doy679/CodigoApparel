@@ -77,7 +77,7 @@ export const CustomCursor = () => {
             <motion.span
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-[10px] font-black uppercase tracking-widest text-black whitespace-nowrap"
+              className="text-2xs font-black uppercase tracking-widest text-black whitespace-nowrap"
             >
               {cursorText}
             </motion.span>

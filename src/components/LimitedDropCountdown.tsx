@@ -43,7 +43,7 @@ export default function LimitedDropCountdown() {
           <p className="text-xs font-black uppercase tracking-[0.4em] text-neutral-400">
             Next Release
           </p>
-          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic italic-none">
+          <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter italic italic-none">
             THE CODE DROP
           </h2>
           <div className="w-16 h-1 bg-black mx-auto"></div>
@@ -54,7 +54,7 @@ export default function LimitedDropCountdown() {
             <span className="text-4xl md:text-6xl font-black text-black z-10">
               {String(timeLeft.days).padStart(2, "0")}
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mt-2 z-10">
+            <span className="text-2xs font-bold uppercase tracking-widest text-neutral-400 mt-2 z-10">
               Days
             </span>
             <div className="absolute top-0 right-0 p-2 opacity-5 pointer-events-none text-xs font-black select-none">
@@ -65,7 +65,7 @@ export default function LimitedDropCountdown() {
             <span className="text-4xl md:text-6xl font-black text-black z-10">
               {String(timeLeft.hours).padStart(2, "0")}
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mt-2 z-10">
+            <span className="text-2xs font-bold uppercase tracking-widest text-neutral-400 mt-2 z-10">
               Hours
             </span>
             <div className="absolute top-0 right-0 p-2 opacity-5 pointer-events-none text-xs font-black select-none">
@@ -76,7 +76,7 @@ export default function LimitedDropCountdown() {
             <span className="text-4xl md:text-6xl font-black text-black z-10">
               {String(timeLeft.minutes).padStart(2, "0")}
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mt-2 z-10">
+            <span className="text-2xs font-bold uppercase tracking-widest text-neutral-400 mt-2 z-10">
               Minutes
             </span>
             <div className="absolute top-0 right-0 p-2 opacity-5 pointer-events-none text-xs font-black select-none">
@@ -87,7 +87,7 @@ export default function LimitedDropCountdown() {
             <span className="text-4xl md:text-6xl font-black text-black z-10">
               {String(timeLeft.seconds).padStart(2, "0")}
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mt-2 z-10">
+            <span className="text-2xs font-bold uppercase tracking-widest text-neutral-400 mt-2 z-10">
               Seconds
             </span>
             <div className="absolute top-0 right-0 p-2 opacity-5 pointer-events-none text-xs font-black select-none">

@@ -3,8 +3,12 @@
 import React from "react";
 import { useCartStore, useCartTotal } from "@/store/useCartStore";
 import { motion } from "framer-motion";
-import Link from "next/link";
-import { ArrowLeft, CheckCircle2, ShieldCheck, Truck, CreditCard, MapPin } from "lucide-react";
+import { Banknote, CheckCircle2, ShieldCheck, Truck, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { FIELD_INPUT } from "@/components/ui/Field";
+import { Page } from "@/components/ui/Page";
+import PageHeader from "@/components/ui/PageHeader";
+import { headingClasses } from "@/components/ui/SectionHeading";
 import Image from "next/image";
 import DeliveryAnimation from "@/components/DeliveryAnimation";
 import { useCheckout } from "@/hooks/useCheckout";
@@ -51,18 +55,15 @@ export default function CheckoutPage() {
             <CheckCircle2 size={80} className="text-black" />
           </div>
           <div className="space-y-4">
-            <h1 className="text-4xl font-black uppercase italic tracking-tighter">Order Decoded</h1>
-            <p className="text-neutral-500 font-medium">
+            <h1 className={headingClasses("row")}>Order Decoded</h1>
+            <p className="font-medium text-neutral-600">
               Your package is being prepared for the street. You will receive a confirmation email
               shortly.
             </p>
           </div>
-          <Link
-            href="/"
-            className="inline-block w-full bg-black text-white py-5 text-xs font-black uppercase tracking-[0.2em] hover:bg-neutral-800 transition-all"
-          >
+          <Button href="/" className="w-full">
             Back to Home
-          </Link>
+          </Button>
         </motion.div>
       </div>
     );
@@ -71,274 +72,268 @@ export default function CheckoutPage() {
   if (selectedItems.length === 0 && !isSuccess) {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4 gap-6">
-        <h1 className="text-2xl font-black uppercase italic tracking-tighter text-neutral-400">
+        <h1 className={`${headingClasses("card")} text-center text-neutral-500`}>
           No items selected for checkout
         </h1>
-        <Link
-          href="/cart"
-          className="bg-black text-white px-8 py-4 text-xs font-black uppercase tracking-widest"
-        >
-          Back to Cart
-        </Link>
+        <Button href="/cart">Back to Cart</Button>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white pt-32 pb-24">
-      <div className="container mx-auto px-4 md:px-8">
-        <Link
-          href="/cart"
-          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest hover:text-neutral-500 transition-colors mb-12"
-        >
-          <ArrowLeft size={14} />
-          Back to cart
-        </Link>
+    <Page>
+      <PageHeader title="Checkout" back={{ href: "/cart", label: "Back to cart" }} />
 
-        <h1 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-none mb-16">
-          Checkout
-        </h1>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          {/* Shipping Form */}
-          <form onSubmit={handleSubmit} className="space-y-12">
-            <div className="space-y-8">
-              <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
-                <h2 className="text-xs font-black uppercase tracking-[0.3em]">
-                  Shipping Information
-                </h2>
-                <div className="flex items-center gap-2 text-[8px] font-black uppercase tracking-widest text-neutral-400">
-                  <MapPin size={12} />
-                  Philippines
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <input
-                  required
-                  placeholder="First Name"
-                  value={formData.firstName}
-                  onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                  className="border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight"
-                />
-                <input
-                  required
-                  placeholder="Last Name"
-                  value={formData.lastName}
-                  onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                  className="border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight"
-                />
-                <input
-                  required
-                  placeholder="Email Address"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="md:col-span-2 border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight"
-                />
-
-                {/* Region Selection */}
-                <select
-                  required
-                  className="md:col-span-2 border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight bg-white appearance-none cursor-pointer"
-                  value={formData.regionCode}
-                  onChange={handleRegionChange}
-                >
-                  <option value="" disabled>
-                    Select Region
-                  </option>
-                  {regionData.map((region) => (
-                    <option key={region.region_code} value={region.region_code}>
-                      {region.region_name}
-                    </option>
-                  ))}
-                </select>
-
-                {/* Province Selection */}
-                <select
-                  required
-                  disabled={!formData.regionCode}
-                  className="border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight bg-white appearance-none cursor-pointer disabled:opacity-30"
-                  value={formData.provinceCode}
-                  onChange={handleProvinceChange}
-                >
-                  <option value="" disabled>
-                    Select Province
-                  </option>
-                  {provinceData.map((province) => (
-                    <option key={province.province_code} value={province.province_code}>
-                      {province.province_name}
-                    </option>
-                  ))}
-                </select>
-
-                {/* City Selection */}
-                <select
-                  required
-                  disabled={!formData.provinceCode}
-                  className="border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight bg-white appearance-none cursor-pointer disabled:opacity-30"
-                  value={formData.cityCode}
-                  onChange={handleCityChange}
-                >
-                  <option value="" disabled>
-                    Select City / Municipality
-                  </option>
-                  {cityData.map((city) => (
-                    <option key={city.city_code} value={city.city_code}>
-                      {city.city_name}
-                    </option>
-                  ))}
-                </select>
-
-                {/* Barangay Selection */}
-                <select
-                  required
-                  disabled={!formData.cityCode}
-                  className="border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight bg-white appearance-none cursor-pointer disabled:opacity-30"
-                  value={formData.barangay}
-                  onChange={(e) => setFormData({ ...formData, barangay: e.target.value })}
-                >
-                  <option value="" disabled>
-                    Select Barangay
-                  </option>
-                  {barangayData.map((brgy) => (
-                    <option key={brgy.brgy_code} value={brgy.brgy_name}>
-                      {brgy.brgy_name}
-                    </option>
-                  ))}
-                </select>
-
-                <input
-                  required
-                  placeholder="Postal Code"
-                  className="border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight"
-                  value={formData.postalCode}
-                  onChange={(e) => setFormData({ ...formData, postalCode: e.target.value })}
-                />
-                <input
-                  required
-                  placeholder="Street Address / House No."
-                  value={formData.streetAddress}
-                  onChange={(e) => setFormData({ ...formData, streetAddress: e.target.value })}
-                  className="md:col-span-2 border-b border-neutral-200 py-3 text-sm focus:border-black outline-none transition-colors uppercase font-bold tracking-tight"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-8">
-              <h2 className="text-xs font-black uppercase tracking-[0.3em] border-b border-neutral-100 pb-4">
-                Payment Method
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-16">
+        {/* Shipping Form */}
+        <form onSubmit={handleSubmit} className="space-y-12">
+          <div className="space-y-8">
+            <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
+              <h2 className="text-xs font-black uppercase tracking-[0.3em]">
+                Shipping Information
               </h2>
-              <div className="p-6 border-2 border-black flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <CreditCard size={24} />
-                  <span className="text-xs font-black uppercase tracking-widest">
-                    Cash on Delivery
-                  </span>
-                </div>
-                <div className="w-4 h-4 rounded-full border-4 border-black bg-white"></div>
+              <div className="flex items-center gap-2 text-2xs font-black uppercase tracking-widest text-neutral-500">
+                <MapPin size={12} />
+                Philippines
               </div>
-              <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-widest">
-                Secure encrypted checkout. Your data remains private.
-              </p>
             </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <input
+                required
+                aria-label="First Name"
+                placeholder="First Name"
+                value={formData.firstName}
+                onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                className={FIELD_INPUT}
+              />
+              <input
+                required
+                aria-label="Last Name"
+                placeholder="Last Name"
+                value={formData.lastName}
+                onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                className={FIELD_INPUT}
+              />
+              <input
+                required
+                aria-label="Email Address"
+                placeholder="Email Address"
+                type="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className={`${FIELD_INPUT} md:col-span-2`}
+              />
 
-            <button
-              disabled={isProcessing}
-              className="w-full bg-black text-white py-6 text-xs font-black uppercase tracking-[0.3em] hover:bg-neutral-800 transition-all flex items-center justify-center gap-4 disabled:opacity-50"
-            >
-              {isProcessing ? "PROCESSING CODE..." : "CONFIRM ORDER"}
-            </button>
-          </form>
+              {/* Region Selection */}
+              <select
+                aria-label="Region"
+                required
+                className={`${FIELD_INPUT} md:col-span-2 appearance-none cursor-pointer`}
+                value={formData.regionCode}
+                onChange={handleRegionChange}
+              >
+                <option value="" disabled>
+                  Select Region
+                </option>
+                {regionData.map((region) => (
+                  <option key={region.region_code} value={region.region_code}>
+                    {region.region_name}
+                  </option>
+                ))}
+              </select>
 
-          {/* Order Summary */}
-          <div className="bg-neutral-50 p-8 md:p-12 space-y-8">
-            <h2 className="text-xs font-black uppercase tracking-[0.3em] border-b border-neutral-200 pb-4">
-              Order Summary ({selectedItems.length})
+              {/* Province Selection */}
+              <select
+                aria-label="Province"
+                required
+                disabled={!formData.regionCode}
+                className={`${FIELD_INPUT} appearance-none cursor-pointer disabled:opacity-30`}
+                value={formData.provinceCode}
+                onChange={handleProvinceChange}
+              >
+                <option value="" disabled>
+                  Select Province
+                </option>
+                {provinceData.map((province) => (
+                  <option key={province.province_code} value={province.province_code}>
+                    {province.province_name}
+                  </option>
+                ))}
+              </select>
+
+              {/* City Selection */}
+              <select
+                aria-label="City / Municipality"
+                required
+                disabled={!formData.provinceCode}
+                className={`${FIELD_INPUT} appearance-none cursor-pointer disabled:opacity-30`}
+                value={formData.cityCode}
+                onChange={handleCityChange}
+              >
+                <option value="" disabled>
+                  Select City / Municipality
+                </option>
+                {cityData.map((city) => (
+                  <option key={city.city_code} value={city.city_code}>
+                    {city.city_name}
+                  </option>
+                ))}
+              </select>
+
+              {/* Barangay Selection */}
+              <select
+                aria-label="Barangay"
+                required
+                disabled={!formData.cityCode}
+                className={`${FIELD_INPUT} appearance-none cursor-pointer disabled:opacity-30`}
+                value={formData.barangay}
+                onChange={(e) => setFormData({ ...formData, barangay: e.target.value })}
+              >
+                <option value="" disabled>
+                  Select Barangay
+                </option>
+                {barangayData.map((brgy) => (
+                  <option key={brgy.brgy_code} value={brgy.brgy_name}>
+                    {brgy.brgy_name}
+                  </option>
+                ))}
+              </select>
+
+              <input
+                required
+                aria-label="Postal Code"
+                placeholder="Postal Code"
+                className={FIELD_INPUT}
+                value={formData.postalCode}
+                onChange={(e) => setFormData({ ...formData, postalCode: e.target.value })}
+              />
+              <input
+                required
+                aria-label="Street Address / House No."
+                placeholder="Street Address / House No."
+                value={formData.streetAddress}
+                onChange={(e) => setFormData({ ...formData, streetAddress: e.target.value })}
+                className={`${FIELD_INPUT} md:col-span-2`}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            <h2 className="text-xs font-black uppercase tracking-[0.3em] border-b border-neutral-100 pb-4">
+              Payment Method
             </h2>
-
-            <div className="space-y-6">
-              {selectedItems.map((item) => (
-                <div key={item.id + item.selectedSize} className="flex gap-4">
-                  <div className="relative w-16 aspect-[3/4] bg-neutral-200 overflow-hidden">
-                    <Image src={item.image} alt={item.name} fill className="object-cover" />
-                  </div>
-                  <div className="flex-grow flex flex-col justify-center">
-                    <h4 className="text-[10px] font-black uppercase italic tracking-tighter">
-                      {item.name}
-                    </h4>
-                    <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">
-                      QTY: {item.quantity} {item.selectedSize && `| SIZE: ${item.selectedSize}`}
-                    </p>
-                    <p className="text-[10px] font-black uppercase mt-1">
-                      ₱
-                      {(item.price * item.quantity).toLocaleString("en-PH", {
-                        minimumFractionDigits: 2
-                      })}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="space-y-4 pt-8 border-t border-neutral-200">
-              <div className="flex justify-between text-xs font-bold uppercase tracking-widest text-neutral-500">
-                <span>Shipping</span>
-                <span>FREE</span>
-              </div>
-
-              {maxCredits > 0 && (
-                <div className="pt-4 space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
-                      Culture Credits Available: {maxCredits}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setUseCredits(
-                          useCredits > 0 ? 0 : Math.min(maxCredits, Math.floor(cartTotal))
-                        )
-                      }
-                      className="text-[10px] font-black uppercase tracking-widest underline underline-offset-4"
-                    >
-                      {useCredits > 0 ? "Remove" : "Apply Max"}
-                    </button>
-                  </div>
-                  {useCredits > 0 && (
-                    <div className="flex justify-between text-xs font-black uppercase tracking-widest text-black">
-                      <span>Credits Applied</span>
-                      <span>-₱{useCredits.toLocaleString()}</span>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <div className="flex justify-between text-lg font-black uppercase italic tracking-tighter border-t border-neutral-200 pt-4">
-                <span>Total</span>
-                <span>
-                  ₱{(cartTotal - useCredits).toLocaleString("en-PH", { minimumFractionDigits: 2 })}
+            <div className="p-6 border-2 border-black flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <Banknote size={24} aria-hidden="true" />
+                <span className="text-xs font-black uppercase tracking-widest">
+                  Cash on Delivery
                 </span>
               </div>
+              <div className="w-4 h-4 rounded-full border-4 border-black bg-white"></div>
+            </div>
+            <p className="text-sm text-neutral-600">
+              Secure encrypted checkout. Your data remains private.
+            </p>
+          </div>
 
-              <p className="text-[8px] font-bold text-neutral-400 uppercase tracking-widest text-right">
-                You will earn ₱{Math.floor((cartTotal - useCredits) * 0.05).toLocaleString()}{" "}
-                Culture Credits
-              </p>
+          <Button type="submit" disabled={isProcessing} className="w-full">
+            {isProcessing ? "PROCESSING CODE..." : "CONFIRM ORDER"}
+          </Button>
+        </form>
+
+        {/* Order Summary */}
+        <div className="space-y-8 border border-neutral-200 bg-neutral-50 p-6 md:p-8">
+          <h2 className="text-xs font-black uppercase tracking-[0.3em] border-b border-neutral-200 pb-4">
+            Order Summary ({selectedItems.length})
+          </h2>
+
+          <div className="space-y-6">
+            {selectedItems.map((item) => (
+              <div key={item.id + item.selectedSize} className="flex gap-4">
+                <div className="relative aspect-[3/4] w-16 shrink-0 overflow-hidden bg-neutral-200">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="64px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex-grow flex flex-col justify-center">
+                  <h3 className="font-display text-sm font-black uppercase italic tracking-tight">
+                    {item.name}
+                  </h3>
+                  <p className="text-2xs font-bold uppercase tracking-widest text-neutral-500">
+                    QTY: {item.quantity} {item.selectedSize && `| SIZE: ${item.selectedSize}`}
+                  </p>
+                  <p className="mt-1 text-sm font-black">
+                    ₱
+                    {(item.price * item.quantity).toLocaleString("en-PH", {
+                      minimumFractionDigits: 2
+                    })}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-4 pt-8 border-t border-neutral-200">
+            <div className="flex justify-between text-xs font-bold uppercase tracking-widest text-neutral-500">
+              <span>Shipping</span>
+              <span>FREE</span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-8">
-              <div className="flex items-center gap-3 text-[8px] font-black uppercase tracking-widest text-neutral-400">
-                <ShieldCheck size={16} />
-                Authentic Code
+            {maxCredits > 0 && (
+              <div className="pt-4 space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-black uppercase tracking-widest text-neutral-500">
+                    Culture Credits Available: {maxCredits}
+                  </span>
+                  <Button
+                    variant="link"
+                    onClick={() =>
+                      setUseCredits(
+                        useCredits > 0 ? 0 : Math.min(maxCredits, Math.floor(cartTotal))
+                      )
+                    }
+                  >
+                    {useCredits > 0 ? "Remove" : "Apply Max"}
+                  </Button>
+                </div>
+                {useCredits > 0 && (
+                  <div className="flex justify-between text-xs font-black uppercase tracking-widest text-black">
+                    <span>Credits Applied</span>
+                    <span>-₱{useCredits.toLocaleString()}</span>
+                  </div>
+                )}
               </div>
-              <div className="flex items-center gap-3 text-[8px] font-black uppercase tracking-widest text-neutral-400">
-                <Truck size={16} />
-                Tracked Shipping
-              </div>
+            )}
+
+            <div className="flex justify-between text-lg font-display font-black uppercase italic tracking-tighter border-t border-neutral-200 pt-4">
+              <span>Total</span>
+              <span>
+                ₱{(cartTotal - useCredits).toLocaleString("en-PH", { minimumFractionDigits: 2 })}
+              </span>
+            </div>
+
+            <p className="text-right text-2xs font-bold uppercase tracking-widest text-neutral-500">
+              You will earn ₱{Math.floor((cartTotal - useCredits) * 0.05).toLocaleString()} Culture
+              Credits
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 pt-8">
+            <div className="flex items-center gap-3 text-2xs font-black uppercase tracking-widest text-neutral-500">
+              <ShieldCheck size={16} />
+              Authentic Code
+            </div>
+            <div className="flex items-center gap-3 text-2xs font-black uppercase tracking-widest text-neutral-500">
+              <Truck size={16} />
+              Tracked Shipping
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </Page>
   );
 }

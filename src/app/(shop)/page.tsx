@@ -16,7 +16,7 @@ export default function Home() {
         <CollectionShowcase />
       </FadeInSection>
 
-      <ProductGrid title="New Drops" />
+      <ProductGrid title="New Drops" source="new-drops" />
 
       <TextMarquee />
 
@@ -24,7 +24,8 @@ export default function Home() {
         <CultureSection />
       </FadeInSection>
 
-      <ProductGrid title="Best Sellers" />
+      {/* Hidden until products are flagged with isBestSeller. */}
+      <ProductGrid title="Best Sellers" source="best-sellers" hideWhenEmpty />
 
       <SocialConnect />
 

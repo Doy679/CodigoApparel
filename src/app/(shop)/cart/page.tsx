@@ -2,9 +2,14 @@
 
 import React from "react";
 import { useCartStore, useCartTotal, useSelectedCount } from "@/store/useCartStore";
-import { ShoppingBag, ArrowLeft, Trash2, ArrowRight, Plus, Minus, Check } from "lucide-react";
+import { Trash2, ArrowRight, Plus, Minus, Check } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import { FormMessage } from "@/components/ui/Field";
+import { Page } from "@/components/ui/Page";
+import PageHeader from "@/components/ui/PageHeader";
+import { headingClasses } from "@/components/ui/SectionHeading";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 
@@ -26,223 +31,213 @@ export default function CartPage() {
   const allSelected = cart.length > 0 && cart.every((item) => item.selected);
 
   return (
-    <div className="min-h-screen bg-white pt-32 pb-24">
-      <div className="container mx-auto px-4 md:px-8">
-        <Link
-          href="/store"
-          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest hover:text-neutral-500 transition-colors mb-12"
-        >
-          <ArrowLeft size={14} />
-          Continue Shopping
-        </Link>
+    <Page>
+      <PageHeader
+        title="Your Cart"
+        intro="Select items to proceed to checkout."
+        back={{ href: "/store", label: "Continue Shopping" }}
+      />
 
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-          <div className="space-y-4">
-            <div className="flex items-center gap-4">
-              <ShoppingBag size={32} className="text-black" />
-              <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter italic leading-none">
-                Your Cart
-              </h1>
+      {cart.length === 0 ? (
+        <EmptyState
+          title="Your cart is currently empty."
+          action={{ href: "/store", label: "Shop Collection" }}
+        />
+      ) : (
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3 lg:gap-16">
+          <div className="space-y-8 lg:col-span-2">
+            {/* Select All Bar */}
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-2">
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={allSelected}
+                onClick={() => toggleSelectAll(!allSelected)}
+                className="group flex min-h-11 cursor-pointer items-center gap-3"
+              >
+                <span
+                  className={`flex h-6 w-6 items-center justify-center border-2 transition-all ${allSelected ? "border-black bg-black" : "border-neutral-300 group-hover:border-black"}`}
+                >
+                  {allSelected && <Check size={14} className="text-white" strokeWidth={4} />}
+                </span>
+                <span className="text-xs font-black uppercase tracking-widest">
+                  {allSelected ? "Deselect All" : "Select All Items"} ({cart.length})
+                </span>
+              </button>
             </div>
-            <div className="w-16 h-1 bg-black"></div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-neutral-400">
-              Select items to proceed to checkout.
-            </p>
-          </div>
-        </div>
 
-        {cart.length === 0 ? (
-          <div className="py-24 text-center space-y-8">
-            <p className="text-sm font-bold uppercase tracking-widest text-neutral-300 italic">
-              Your cart is currently empty.
-            </p>
-            <Link
-              href="/store"
-              className="inline-block bg-black text-white px-12 py-5 text-xs font-black uppercase tracking-[0.3em] hover:bg-neutral-800 transition-all"
-            >
-              Shop Collection
-            </Link>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 items-start">
-            <div className="lg:col-span-2 space-y-8">
-              {/* Select All Bar */}
-              <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
-                <button
-                  onClick={() => toggleSelectAll(!allSelected)}
-                  className="flex items-center gap-3 group cursor-pointer"
-                >
-                  <div
-                    className={`w-5 h-5 border-2 flex items-center justify-center transition-all ${allSelected ? "bg-black border-black" : "border-neutral-300 group-hover:border-black"}`}
+            {cart.map((item, index) => (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                key={`${item.id}-${item.selectedSize}`}
+                className={`group flex flex-col gap-4 border-b border-neutral-200 pb-8 transition-opacity sm:flex-row sm:gap-8 ${!item.selected ? "opacity-60" : "opacity-100"}`}
+              >
+                {/* Selection Checkbox */}
+                <div className="flex items-center">
+                  <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={item.selected}
+                    aria-label={`Select ${item.name}`}
+                    onClick={() => toggleSelectItem(item.id, item.selectedSize)}
+                    className="group/check -ml-2.5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center"
                   >
-                    {allSelected && <Check size={12} className="text-white" strokeWidth={4} />}
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest">
-                    {allSelected ? "Deselect All" : "Select All Items"} ({cart.length})
-                  </span>
-                </button>
-              </div>
-
-              {cart.map((item, index) => (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  key={`${item.id}-${item.selectedSize}`}
-                  className={`flex flex-col sm:flex-row gap-8 border-b border-neutral-100 pb-8 group transition-opacity ${!item.selected ? "opacity-60" : "opacity-100"}`}
-                >
-                  {/* Selection Checkbox */}
-                  <div className="flex items-center">
-                    <button
-                      onClick={() => toggleSelectItem(item.id, item.selectedSize)}
-                      className={`w-6 h-6 border-2 flex items-center justify-center transition-all cursor-pointer shrink-0 ${item.selected ? "bg-black border-black" : "border-neutral-200 hover:border-black"}`}
+                    <span
+                      className={`flex h-6 w-6 items-center justify-center border-2 transition-all ${item.selected ? "border-black bg-black" : "border-neutral-300 group-hover/check:border-black"}`}
                     >
                       {item.selected && <Check size={14} className="text-white" strokeWidth={4} />}
-                    </button>
-                  </div>
+                    </span>
+                  </button>
+                </div>
 
-                  <div className="relative w-full sm:w-48 aspect-[3/4] bg-neutral-100 overflow-hidden">
-                    <Image src={item.image} alt={item.name} fill className="object-cover" />
-                  </div>
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100 sm:w-48">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="(min-width: 640px) 192px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
 
-                  <div className="flex-grow flex flex-col justify-between py-2">
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-start">
-                        <div>
-                          <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-widest mb-1">
-                            {item.category}
-                          </p>
-                          <h3 className="text-2xl font-black uppercase italic tracking-tighter">
-                            {item.name}
-                          </h3>
-                        </div>
-                        <button
-                          onClick={() => removeFromCart(item.id, item.selectedSize)}
-                          className="text-neutral-300 hover:text-red-500 transition-colors cursor-pointer"
-                        >
-                          <Trash2 size={20} />
-                        </button>
+                <div className="flex flex-grow flex-col justify-between sm:py-2">
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="mb-1 text-2xs font-bold uppercase tracking-widest text-neutral-500">
+                          {item.category}
+                        </p>
+                        <h2 className={headingClasses("card")}>{item.name}</h2>
                       </div>
+                      <button
+                        type="button"
+                        aria-label={`Remove ${item.name} from cart`}
+                        onClick={() => removeFromCart(item.id, item.selectedSize)}
+                        className="-mr-2.5 -mt-2.5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-neutral-400 transition-colors hover:text-red-600"
+                      >
+                        <Trash2 size={20} aria-hidden="true" />
+                      </button>
+                    </div>
 
-                      <div className="flex flex-wrap gap-4 text-[10px] font-black uppercase tracking-widest">
-                        <span className="bg-neutral-50 px-3 py-1 border border-neutral-100">
-                          PRICE: ₱{item.price.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-2xs font-black uppercase tracking-widest">
+                      <span className="border border-neutral-200 bg-neutral-50 px-3 py-1">
+                        PRICE: ₱{item.price.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
+                      </span>
+                      {item.selectedSize ? (
+                        <span className="bg-black px-3 py-1 text-white">
+                          SIZE: {item.selectedSize}
                         </span>
-                        {item.selectedSize ? (
-                          <span className="bg-black text-white px-3 py-1">
-                            SIZE: {item.selectedSize}
+                      ) : (
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="mr-2 animate-pulse text-xs text-red-600">
+                            SELECT SIZE:
                           </span>
-                        ) : (
-                          <div className="flex flex-wrap gap-1 items-center">
-                            <span className="text-red-500 mr-2 animate-pulse">SELECT SIZE:</span>
-                            {["S", "M", "L", "XL", "2XL", "3XL"].map((size) => (
-                              <button
-                                key={size}
-                                onClick={() => updateItemSize(item.id, item.selectedSize, size)}
-                                className="w-8 h-8 border border-neutral-200 flex items-center justify-center text-[8px] font-black hover:border-black transition-all"
-                              >
-                                {size}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      <p className="text-xs text-neutral-500 font-medium leading-relaxed max-w-md">
-                        {item.description}
-                      </p>
+                          {["S", "M", "L", "XL", "2XL", "3XL"].map((size) => (
+                            <button
+                              type="button"
+                              key={size}
+                              aria-label={`Size ${size}`}
+                              onClick={() => updateItemSize(item.id, item.selectedSize, size)}
+                              className="flex h-11 w-11 items-center justify-center border border-neutral-300 text-xs font-black transition-all hover:border-black"
+                            >
+                              {size}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
-                    <div className="flex items-center gap-6 mt-8">
-                      <div className="flex items-center border-2 border-black">
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity - 1, item.selectedSize)
-                          }
-                          className="p-3 hover:bg-neutral-50 transition-colors border-r border-black"
-                        >
-                          <Minus size={14} />
-                        </button>
-                        <span className="w-12 text-center text-xs font-black">{item.quantity}</span>
-                        <button
-                          onClick={() =>
-                            updateQuantity(item.id, item.quantity + 1, item.selectedSize)
-                          }
-                          className="p-3 hover:bg-neutral-50 transition-colors border-l border-black"
-                        >
-                          <Plus size={14} />
-                        </button>
-                      </div>
-
-                      <p className="text-sm font-black">
-                        ITEM TOTAL: ₱
-                        {(item.price * item.quantity).toLocaleString("en-PH", {
-                          minimumFractionDigits: 2
-                        })}
-                      </p>
-                    </div>
+                    <p className="max-w-md text-sm leading-relaxed text-neutral-600">
+                      {item.description}
+                    </p>
                   </div>
-                </motion.div>
-              ))}
+
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <div className="flex items-center border-2 border-black">
+                      <button
+                        type="button"
+                        aria-label={`Decrease quantity of ${item.name}`}
+                        onClick={() =>
+                          updateQuantity(item.id, item.quantity - 1, item.selectedSize)
+                        }
+                        className="flex h-11 w-11 items-center justify-center border-r border-black transition-colors hover:bg-neutral-50"
+                      >
+                        <Minus size={14} aria-hidden="true" />
+                      </button>
+                      <span className="w-12 text-center text-sm font-black">{item.quantity}</span>
+                      <button
+                        type="button"
+                        aria-label={`Increase quantity of ${item.name}`}
+                        onClick={() =>
+                          updateQuantity(item.id, item.quantity + 1, item.selectedSize)
+                        }
+                        className="flex h-11 w-11 items-center justify-center border-l border-black transition-colors hover:bg-neutral-50"
+                      >
+                        <Plus size={14} aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    <p className="text-sm font-black">
+                      ITEM TOTAL: ₱
+                      {(item.price * item.quantity).toLocaleString("en-PH", {
+                        minimumFractionDigits: 2
+                      })}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="h-fit space-y-6 border border-neutral-200 bg-neutral-50 p-6 md:p-8 lg:sticky lg:top-32">
+            <h2 className="border-b border-neutral-200 pb-4 text-xs font-black uppercase tracking-[0.3em]">
+              Order Summary
+            </h2>
+            <div className="space-y-4">
+              <div className="flex justify-between gap-4 text-xs font-bold uppercase tracking-widest">
+                <span className="text-neutral-500">Selected Items</span>
+                <span className="text-black">{selectedCount}</span>
+              </div>
+              <div className="flex justify-between gap-4 text-xs font-bold uppercase tracking-widest">
+                <span className="text-neutral-500">Shipping</span>
+                <span className="text-right text-black">Calculated at Checkout</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-t border-neutral-200 pt-4">
+                <span className="text-xs font-black uppercase tracking-widest">
+                  Total Selection
+                </span>
+                <span className="font-display text-xl font-black italic tracking-tighter">
+                  ₱{cartTotal.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
+                </span>
+              </div>
             </div>
 
-            <div className="bg-neutral-50 p-8 md:p-12 space-y-8 h-fit lg:sticky lg:top-32 border border-neutral-100">
-              <h2 className="text-xs font-black uppercase tracking-[0.3em] border-b border-neutral-200 pb-4">
-                Order Summary
-              </h2>
-              <div className="space-y-4">
-                <div className="flex justify-between text-[10px] font-bold uppercase tracking-widest">
-                  <span className="text-neutral-400">Selected Items</span>
-                  <span className="text-black">{selectedCount}</span>
-                </div>
-                <div className="flex justify-between text-[10px] font-bold uppercase tracking-widest">
-                  <span className="text-neutral-400">Shipping</span>
-                  <span className="text-black">Calculated at Checkout</span>
-                </div>
-                <div className="pt-4 border-t border-neutral-200 flex justify-between items-center">
-                  <span className="text-xs font-black uppercase tracking-widest">
-                    Total Selection
-                  </span>
-                  <span className="text-xl font-black italic tracking-tighter">
-                    ₱{cartTotal.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
-                  </span>
-                </div>
-              </div>
+            {selectedCount === 0 && (
+              <FormMessage tone="warning">Please select at least one item</FormMessage>
+            )}
 
-              {selectedCount === 0 && (
-                <div className="bg-orange-50 p-4 border border-orange-100">
-                  <p className="text-[9px] text-orange-600 font-black uppercase tracking-widest text-center">
-                    Please select at least one item
-                  </p>
-                </div>
-              )}
+            {hasMissingSizes && (
+              <FormMessage tone="error">Select sizes for all selected items</FormMessage>
+            )}
 
-              {hasMissingSizes && (
-                <div className="bg-red-50 p-4 border border-red-100">
-                  <p className="text-[9px] text-red-600 font-black uppercase tracking-widest text-center">
-                    Select sizes for all selected items
-                  </p>
-                </div>
-              )}
-
-              <button
+            <div className="flex flex-col gap-3">
+              <Button
                 disabled={selectedCount === 0 || hasMissingSizes}
                 onClick={() => router.push("/checkout")}
-                className={`w-full bg-black text-white text-center py-6 text-xs font-black uppercase tracking-[0.3em] hover:bg-neutral-800 transition-all flex items-center justify-center gap-3 ${selectedCount === 0 || hasMissingSizes ? "opacity-30 cursor-not-allowed" : ""}`}
+                className="w-full"
               >
-                Checkout Selected <ArrowRight size={16} />
-              </button>
+                Checkout Selected <ArrowRight size={16} aria-hidden="true" />
+              </Button>
 
-              <Link
-                href="/store"
-                className="block w-full border border-neutral-200 text-center py-4 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-neutral-50 transition-all"
-              >
+              <Button href="/store" variant="secondary" className="w-full">
                 Continue Shopping
-              </Link>
+              </Button>
             </div>
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+    </Page>
   );
 }

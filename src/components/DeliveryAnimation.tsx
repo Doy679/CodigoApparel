@@ -53,7 +53,7 @@ export default function DeliveryAnimation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="text-xs font-black uppercase tracking-[0.4em] italic"
+            className="text-xs font-display font-black uppercase tracking-[0.4em] italic"
           >
             Encoding Shipment
           </motion.h3>
@@ -61,7 +61,7 @@ export default function DeliveryAnimation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, delay: 0.8 }}
-            className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest"
+            className="text-2xs font-bold text-neutral-400 uppercase tracking-widest"
           >
             Verifying Address...
           </motion.p>
@@ -70,7 +70,7 @@ export default function DeliveryAnimation() {
 
       {/* Background large text */}
       <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none">
-        <h2 className="text-[30vw] font-black italic uppercase">CODIGO</h2>
+        <h2 className="text-[30vw] font-display font-black italic uppercase">CODIGO</h2>
       </div>
     </div>
   );
