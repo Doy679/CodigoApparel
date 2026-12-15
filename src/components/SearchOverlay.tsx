@@ -1,5 +1,6 @@
 "use client";
 
+import EmptyState from "@/components/ui/EmptyState";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Search } from "lucide-react";
@@ -48,17 +49,19 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[200] bg-white flex flex-col"
         >
-          <div className="container mx-auto px-4 md:px-8 py-6 md:py-10 flex flex-col h-full max-w-6xl">
+          <div className="container mx-auto flex h-full flex-col px-4 py-6 md:px-8 md:py-10">
             {/* Header */}
             <div className="flex justify-between items-center mb-8">
-              <span className="text-[9px] font-black uppercase tracking-[0.4em] text-neutral-400">
+              <span className="text-2xs font-black uppercase tracking-[0.4em] text-neutral-500">
                 Search The Collective
               </span>
               <button
+                type="button"
+                aria-label="Close search"
                 onClick={onClose}
-                className="p-2 hover:bg-neutral-100 transition-colors rounded-full"
+                className="-mr-3 flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-neutral-100"
               >
-                <X size={20} />
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
 
@@ -67,10 +70,11 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
               <input
                 ref={inputRef}
                 type="text"
+                aria-label="Search products"
                 placeholder="SEARCH PRODUCTS..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full bg-transparent border-b-2 border-black py-4 md:py-6 text-2xl md:text-4xl font-display font-black uppercase italic tracking-tighter placeholder:text-neutral-100 focus:outline-none transition-all"
+                className="w-full bg-transparent border-b-2 border-black py-4 md:py-6 text-2xl md:text-4xl font-display font-black uppercase italic tracking-tighter placeholder:text-neutral-300 focus:outline-none transition-all"
               />
               <div className="absolute right-0 top-1/2 -translate-y-1/2 text-neutral-200">
                 <Search size={24} className="md:w-8 md:h-8" />
@@ -82,22 +86,19 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
               {query && filteredProducts.length > 0 ? (
                 <ProductList products={filteredProducts} />
               ) : query ? (
-                <div className="h-full flex flex-col items-center justify-center text-center py-20">
-                  <p className="text-xs font-display font-black uppercase tracking-[0.2em] text-neutral-400 italic">
-                    No decodes found for &quot;{query}&quot;
-                  </p>
-                </div>
+                <EmptyState title={`No decodes found for "${query}"`} />
               ) : (
                 <div className="flex flex-col gap-6">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-neutral-400 border-b border-neutral-100 pb-2">
+                  <p className="border-b border-neutral-200 pb-2 text-2xs font-black uppercase tracking-widest text-neutral-500">
                     Trending Keywords
                   </p>
                   <div className="flex flex-wrap gap-3">
                     {["CORDUROY", "ACID WASH", "TOPS", "BEST SELLERS", "NEW DROPS"].map((tag) => (
                       <button
+                        type="button"
                         key={tag}
                         onClick={() => setQuery(tag)}
-                        className="px-5 py-2.5 border border-neutral-200 text-[9px] font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all duration-300"
+                        className="min-h-11 border border-neutral-300 px-5 text-xs font-black uppercase tracking-widest transition-all duration-300 hover:bg-black hover:text-white"
                       >
                         {tag}
                       </button>

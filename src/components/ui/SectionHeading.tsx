@@ -1,13 +1,20 @@
 import type { ReactNode } from "react";
 
-export type SectionHeadingSize = "section" | "row";
+export type SectionHeadingSize = "section" | "row" | "card";
 
 const SIZES: Record<SectionHeadingSize, string> = {
   /** Feature sections and page titles. */
   section: "text-4xl md:text-6xl",
   /** Product rows and sub-sections. */
-  row: "text-3xl md:text-5xl"
+  row: "text-3xl md:text-5xl",
+  /** Titles inside a card or a list row. */
+  card: "text-xl md:text-2xl"
 };
+
+/** The display heading look at one of the shared sizes, for a heading that is not a SectionHeading. */
+export function headingClasses(size: SectionHeadingSize = "section") {
+  return `font-display font-black uppercase italic leading-none tracking-tighter wrap-anywhere ${SIZES[size]}`;
+}
 
 /** Space between a section's heading row and its content. */
 export const SECTION_HEADING_GAP = "mb-10 md:mb-16";
@@ -46,11 +53,7 @@ export default function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <Heading
-        className={`font-display font-black uppercase italic leading-none tracking-tighter ${SIZES[size]}`}
-      >
-        {title}
-      </Heading>
+      <Heading className={headingClasses(size)}>{title}</Heading>
       {underline && (
         <span data-testid="section-underline" aria-hidden="true" className="h-1 w-16 bg-current" />
       )}

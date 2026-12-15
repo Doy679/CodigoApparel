@@ -61,7 +61,7 @@ export default function DeliveryAnimation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, delay: 0.8 }}
-            className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest"
+            className="text-2xs font-bold text-neutral-400 uppercase tracking-widest"
           >
             Verifying Address...
           </motion.p>

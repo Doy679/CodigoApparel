@@ -2,8 +2,11 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Page } from "@/components/ui/Page";
+import PageHeader from "@/components/ui/PageHeader";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function LookbookPage() {
   const editorials = [
@@ -28,28 +31,22 @@ export default function LookbookPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-20">
-      {/* Header */}
-      <div className="container mx-auto px-4 md:px-8 mb-16 md:mb-24 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h1 className="text-5xl md:text-8xl font-display font-black uppercase tracking-tighter italic mb-4">
-            Editorial <br />{" "}
+    <Page>
+      <PageHeader
+        title={
+          <>
+            Editorial <br />
+            {/* Outlined second line: the same treatment as the homepage marquee. */}
             <span className="text-transparent" style={{ WebkitTextStroke: "2px black" }}>
               Lookbook
             </span>
-          </h1>
-          <p className="text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-neutral-500 max-w-2xl mx-auto">
-            Visual narratives. The stories behind the stitches.
-          </p>
-        </motion.div>
-      </div>
+          </>
+        }
+        intro="Visual narratives. The stories behind the stitches."
+        back={{ href: "/", label: "Back to home" }}
+      />
 
-      {/* Editorials */}
-      <div className="container mx-auto px-4 md:px-8 flex flex-col gap-24 md:gap-32">
+      <div className="flex flex-col gap-16 md:gap-24">
         {editorials.map((editorial, index) => (
           <motion.div
             key={editorial.id}
@@ -57,44 +54,41 @@ export default function LookbookPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1 }}
-            className={`flex flex-col ${index % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"} gap-8 md:gap-16 items-center`}
+            className={`flex flex-col items-center gap-8 md:gap-12 ${index % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"}`}
           >
-            {/* Image */}
-            <div className="w-full md:w-2/3">
-              <div className="relative aspect-[4/3] md:aspect-[16/9] bg-neutral-100 overflow-hidden group">
+            <div className="w-full md:w-1/2 lg:w-3/5">
+              <div className="group relative aspect-[4/3] overflow-hidden bg-neutral-100 md:aspect-[16/9]">
                 <Image
                   src={editorial.image}
                   alt={editorial.title}
                   fill
+                  sizes="(min-width: 1024px) 60vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                  priority={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
                 />
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </div>
             </div>
 
-            {/* Content */}
-            <div className="w-full md:w-1/3 flex flex-col justify-center">
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-400 mb-4">
-                {editorial.subtitle}
-              </p>
-              <h2 className="text-3xl md:text-5xl font-display font-black uppercase tracking-tighter italic mb-6 leading-none">
-                {editorial.title}
-              </h2>
-              <p className="text-sm text-neutral-600 mb-10 leading-relaxed">
+            <div className="flex w-full min-w-0 flex-col items-start gap-6 md:w-1/2 lg:w-2/5">
+              <SectionHeading
+                eyebrow={editorial.subtitle}
+                title={editorial.title}
+                size="row"
+                underline={false}
+              />
+              <p className="max-w-md text-sm leading-relaxed text-neutral-600 md:text-base">
                 {editorial.description}
               </p>
-              <Link
-                href={editorial.link}
-                className="inline-flex items-center gap-4 text-xs font-black uppercase tracking-[0.2em] group border-b-2 border-black pb-2 w-fit hover:pr-4 transition-all"
-              >
+              <Button href={editorial.link} variant="link">
                 Explore Collection
-                <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
-              </Link>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Button>
             </div>
           </motion.div>
         ))}
       </div>
-    </div>
+    </Page>
   );
 }

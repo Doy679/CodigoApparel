@@ -48,17 +48,19 @@ export default function SizeGuideModal({ isOpen, onClose }: SizeGuideModalProps)
                 </p>
               </div>
               <button
+                type="button"
+                aria-label="Close size guide"
                 onClick={onClose}
-                className="p-2 hover:bg-neutral-100 transition-colors border border-transparent hover:border-neutral-200"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-transparent transition-colors hover:border-neutral-200 hover:bg-neutral-100"
               >
-                <X size={20} />
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
 
             <div className="mb-6 flex justify-between items-end">
               <div className="bg-neutral-50 p-4 border-l-4 border-black">
                 <p className="text-sm font-bold uppercase">Fit Predictor:</p>
-                <p className="text-xs text-neutral-600 mt-1">
+                <p className="mt-1 text-sm text-neutral-600">
                   Our items feature a signature oversized fit. We recommend ordering your normal
                   size for the intended baggy look, or sizing down if you prefer a standard fit.
                 </p>
@@ -67,8 +69,10 @@ export default function SizeGuideModal({ isOpen, onClose }: SizeGuideModalProps)
 
             <div className="flex gap-2 mb-4">
               <button
+                type="button"
+                aria-pressed={measurement === "in"}
                 onClick={() => setMeasurement("in")}
-                className={`flex-1 py-2 text-xs font-black uppercase tracking-widest transition-colors ${
+                className={`min-h-11 flex-1 px-2 text-xs font-black uppercase tracking-widest transition-colors ${
                   measurement === "in"
                     ? "bg-black text-white"
                     : "bg-neutral-100 text-black hover:bg-neutral-200"
@@ -77,8 +81,10 @@ export default function SizeGuideModal({ isOpen, onClose }: SizeGuideModalProps)
                 Inches (IN)
               </button>
               <button
+                type="button"
+                aria-pressed={measurement === "cm"}
                 onClick={() => setMeasurement("cm")}
-                className={`flex-1 py-2 text-xs font-black uppercase tracking-widest transition-colors ${
+                className={`min-h-11 flex-1 px-2 text-xs font-black uppercase tracking-widest transition-colors ${
                   measurement === "cm"
                     ? "bg-black text-white"
                     : "bg-neutral-100 text-black hover:bg-neutral-200"

@@ -56,7 +56,7 @@ export default function CartDrawer() {
                   <div className="w-16 h-1 bg-neutral-50 rounded-full flex items-center justify-center">
                     <ShoppingBag size={24} className="text-neutral-200" />
                   </div>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-neutral-300">
+                  <p className="text-2xs font-black uppercase tracking-widest text-neutral-300">
                     Your bag is empty
                   </p>
                 </div>
@@ -69,7 +69,7 @@ export default function CartDrawer() {
                     <div className="flex-grow flex flex-col justify-between py-1">
                       <div className="space-y-1">
                         <div className="flex justify-between items-start">
-                          <h4 className="text-[9px] font-display font-black uppercase italic tracking-tighter">
+                          <h4 className="text-2xs font-display font-black uppercase italic tracking-tighter">
                             {item.name}
                           </h4>
                           <button
@@ -80,11 +80,11 @@ export default function CartDrawer() {
                           </button>
                         </div>
 
-                        <p className="text-[8px] font-bold text-neutral-400 uppercase tracking-widest">
+                        <p className="text-2xs font-bold text-neutral-400 uppercase tracking-widest">
                           {item.selectedSize ? `Size: ${item.selectedSize}` : "No size selected"}
                         </p>
 
-                        <p className="text-[9px] font-black uppercase">
+                        <p className="text-2xs font-black uppercase">
                           ₱{item.price.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
                         </p>
                       </div>
@@ -99,7 +99,7 @@ export default function CartDrawer() {
                           >
                             <Minus size={10} />
                           </button>
-                          <span className="w-6 text-center text-[9px] font-black">
+                          <span className="w-6 text-center text-2xs font-black">
                             {item.quantity}
                           </span>
                           <button
@@ -120,7 +120,7 @@ export default function CartDrawer() {
 
             {/* Footer */}
             <div className="p-6 border-t border-neutral-100 space-y-4">
-              <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
+              <div className="flex justify-between items-center text-2xs font-black uppercase tracking-widest">
                 <span>Subtotal</span>
                 <span>₱{cartTotal.toLocaleString("en-PH", { minimumFractionDigits: 2 })}</span>
               </div>
@@ -128,7 +128,7 @@ export default function CartDrawer() {
               <Link
                 href="/cart"
                 onClick={() => setIsCartOpen(false)}
-                className="w-full bg-black text-white py-5 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-neutral-800 transition-all flex items-center justify-center gap-2"
+                className="w-full bg-black text-white py-5 text-2xs font-black uppercase tracking-[0.2em] hover:bg-neutral-800 transition-all flex items-center justify-center gap-2"
               >
                 View Full Cart <ArrowRight size={14} />
               </Link>

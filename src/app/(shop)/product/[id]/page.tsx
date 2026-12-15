@@ -4,7 +4,11 @@ import { notFound, useRouter } from "next/navigation";
 import Image from "next/image";
 import { ShieldCheck, Truck, RefreshCw, Zap, ShoppingBag } from "lucide-react";
 import ProductGrid from "@/components/ProductGrid";
-import BackButton from "@/components/BackButton";
+import BackLink from "@/components/ui/BackLink";
+import { Button } from "@/components/ui/Button";
+import { FIELD_LABEL } from "@/components/ui/Field";
+import { Page, PageLoading } from "@/components/ui/Page";
+import SectionHeading from "@/components/ui/SectionHeading";
 import SizeGuideModal from "@/components/SizeGuideModal";
 import { useState, use } from "react";
 import { useCartStore } from "@/store/useCartStore";
@@ -67,7 +71,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
   }, [product]);
 
   if (loading) {
-    return <div className="min-h-screen bg-white pt-24 text-center">Loading...</div>;
+    return <PageLoading />;
   }
 
   if (!product) {
@@ -101,11 +105,11 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
   };
 
   return (
-    <div className="min-h-screen bg-white pt-24">
-      <div className="container mx-auto px-4 md:px-8 py-12">
-        <BackButton />
+    <>
+      <Page flush>
+        <BackLink label="Back" className="mb-6 md:mb-8" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
           {/* Product Images - Sticky on Desktop */}
           <div className="space-y-6 lg:sticky lg:top-32 h-fit" style={{ perspective: "1000px" }}>
             <div
@@ -129,7 +133,8 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover transition-opacity duration-500"
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                 />
               )}
             </div>
@@ -172,12 +177,12 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
           {/* Product Info */}
           <div className="flex flex-col gap-8 h-fit">
             <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-neutral-400">
-                {product.category}
-              </p>
-              <h1 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter italic leading-none">
-                {product.name}
-              </h1>
+              <SectionHeading
+                as="h1"
+                eyebrow={product.category}
+                title={product.name}
+                underline={false}
+              />
               <p className="text-2xl font-black mt-4">
                 ₱{product.price.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
               </p>
@@ -202,22 +207,19 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
             <div className="space-y-4 pt-4">
               <div className="flex flex-col gap-2">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-black uppercase tracking-widest">
-                    Select Size
-                  </span>
+                  <span className={FIELD_LABEL}>Select Size</span>
                   <div className="flex items-center gap-4">
                     {showSizeError && (
-                      <span className="text-[8px] font-black uppercase text-red-500 tracking-widest animate-pulse">
+                      <span
+                        role="alert"
+                        className="animate-pulse text-xs font-black uppercase tracking-widest text-red-600"
+                      >
                         Please select a size
                       </span>
                     )}
-                    <button
-                      type="button"
-                      onClick={() => setIsSizeGuideOpen(true)}
-                      className="text-[8px] font-black uppercase tracking-widest underline underline-offset-4 hover:text-neutral-500"
-                    >
+                    <Button variant="link" onClick={() => setIsSizeGuideOpen(true)}>
                       Size Guide
-                    </button>
+                    </Button>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -225,7 +227,9 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
                     const isOutOfStock = product.stockPerSize && product.stockPerSize[size] === 0;
                     return (
                       <button
+                        type="button"
                         key={size}
+                        aria-pressed={selectedSize === size}
                         onClick={() => {
                           if (isOutOfStock) return;
                           setSelectedSize(size);
@@ -248,47 +252,39 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={handleAddToCart}
-                  className="flex-1 bg-white border-2 border-black text-black py-5 text-xs font-black uppercase tracking-[0.2em] hover:bg-neutral-50 transition-all flex items-center justify-center gap-3 cursor-pointer group"
-                >
-                  <ShoppingBag size={18} className="group-hover:scale-110 transition-transform" />
+                <Button variant="secondary" onClick={handleAddToCart} className="flex-1">
+                  <ShoppingBag size={18} aria-hidden="true" />
                   Add to Cart
-                </button>
-                <button
-                  onClick={handleBuyNow}
-                  className="flex-1 bg-black text-white py-5 text-xs font-black uppercase tracking-[0.2em] hover:bg-neutral-800 transition-all flex items-center justify-center gap-3 cursor-pointer"
-                >
-                  <Zap size={18} className="fill-white" />
+                </Button>
+                <Button onClick={handleBuyNow} className="flex-1">
+                  <Zap size={18} aria-hidden="true" className="fill-current" />
                   Buy Now
-                </button>
+                </Button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-neutral-100">
+            <div className="grid grid-cols-3 gap-4 border-t border-neutral-200 pt-8">
               <div className="flex flex-col items-center text-center gap-2">
                 <Truck size={20} className="text-neutral-400" />
-                <span className="text-[8px] font-black uppercase tracking-widest">PH Shipping</span>
+                <span className="text-2xs font-black uppercase tracking-widest">PH Shipping</span>
               </div>
               <div className="flex flex-col items-center text-center gap-2">
                 <RefreshCw size={20} className="text-neutral-400" />
-                <span className="text-[8px] font-black uppercase tracking-widest">
-                  7-Day Returns
-                </span>
+                <span className="text-2xs font-black uppercase tracking-widest">7-Day Returns</span>
               </div>
               <div className="flex flex-col items-center text-center gap-2">
                 <ShieldCheck size={20} className="text-neutral-400" />
-                <span className="text-[8px] font-black uppercase tracking-widest">
+                <span className="text-2xs font-black uppercase tracking-widest">
                   Authentic Code
                 </span>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </Page>
 
       <ProductGrid title="You might also like" />
       <SizeGuideModal isOpen={isSizeGuideOpen} onClose={() => setIsSizeGuideOpen(false)} />
-    </div>
+    </>
   );
 }

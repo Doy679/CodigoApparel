@@ -53,7 +53,7 @@ export default function NewsletterSection() {
                   <motion.span
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="text-[10px] font-black tracking-widest text-green-400"
+                    className="text-2xs font-black tracking-widest text-green-400"
                   >
                     JOINED
                   </motion.span>

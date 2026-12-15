@@ -216,26 +216,28 @@ export default function ChatSupport() {
             <div className="bg-black text-white p-5 shrink-0">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-white/10 flex items-center justify-center rounded-full italic font-display font-black text-[10px] border border-white/20">
+                  <div className="w-8 h-8 bg-white/10 flex items-center justify-center rounded-full italic font-display font-black text-2xs border border-white/20">
                     CDG
                   </div>
                   <div>
-                    <h3 className="text-[11px] font-black uppercase tracking-widest leading-none text-white">
+                    <h3 className="text-xs font-black uppercase tracking-widest leading-none text-white">
                       CODIGO SUPPORT
                     </h3>
                     <div className="flex items-center gap-1.5 mt-1.5">
                       <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
-                      <p className="text-[8px] font-black text-neutral-400 uppercase tracking-widest">
+                      <p className="text-2xs font-black text-neutral-400 uppercase tracking-widest">
                         Active Now
                       </p>
                     </div>
                   </div>
                 </div>
                 <button
+                  type="button"
+                  aria-label="Close chat"
                   onClick={() => setIsOpen(false)}
-                  className="text-white opacity-40 hover:opacity-100 transition-opacity"
+                  className="-m-3 flex h-11 w-11 items-center justify-center text-white opacity-60 transition-opacity hover:opacity-100"
                 >
-                  <X size={18} />
+                  <X size={18} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -245,17 +247,17 @@ export default function ChatSupport() {
               {!isSigned ? (
                 <div className="space-y-4">
                   <div className="border-l-4 border-black pl-3 py-1">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-black leading-tight">
+                    <p className="text-xs font-black uppercase tracking-widest text-black leading-tight">
                       Identify Yourself
                     </p>
-                    <p className="text-[8px] font-bold text-neutral-400 uppercase tracking-widest mt-0.5">
+                    <p className="text-2xs font-bold text-neutral-500 uppercase tracking-widest mt-0.5">
                       Establish secure connection
                     </p>
                   </div>
 
                   <form onSubmit={handleSignIn} className="space-y-3">
                     <div className="space-y-1.5">
-                      <label className="text-[7px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">
+                      <label className="text-2xs font-black uppercase tracking-[0.2em] text-neutral-500 ml-1">
                         Name / Alias
                       </label>
                       <input
@@ -263,12 +265,12 @@ export default function ChatSupport() {
                         placeholder="NAME"
                         value={userInfo.name}
                         onChange={(e) => setUserInfo({ ...userInfo, name: e.target.value })}
-                        className="w-full bg-neutral-50 border-2 border-neutral-100 p-2.5 text-[10px] font-black uppercase tracking-widest focus:border-black outline-none transition-all placeholder:text-neutral-300"
+                        className="w-full bg-neutral-50 border-2 border-neutral-100 min-h-11 min-w-0 p-2.5 text-base font-bold focus:border-black outline-none transition-all placeholder:text-neutral-400"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[7px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">
+                      <label className="text-2xs font-black uppercase tracking-[0.2em] text-neutral-500 ml-1">
                         Gmail Address
                       </label>
                       <input
@@ -277,18 +279,18 @@ export default function ChatSupport() {
                         placeholder="EMAIL@GMAIL.COM"
                         value={userInfo.email}
                         onChange={(e) => setUserInfo({ ...userInfo, email: e.target.value })}
-                        className="w-full bg-neutral-50 border-2 border-neutral-100 p-2.5 text-[10px] font-black uppercase tracking-widest focus:border-black outline-none transition-all placeholder:text-neutral-300"
+                        className="w-full bg-neutral-50 border-2 border-neutral-100 min-h-11 min-w-0 p-2.5 text-base font-bold focus:border-black outline-none transition-all placeholder:text-neutral-400"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[7px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">
+                      <label className="text-2xs font-black uppercase tracking-[0.2em] text-neutral-500 ml-1">
                         Contact Number
                       </label>
                       <div className="flex gap-2">
                         <div className="flex items-center gap-2 bg-neutral-900 text-white px-2.5 py-2.5 shrink-0">
                           <span className="text-sm">🇵🇭</span>
-                          <span className="text-[8px] font-black">+63</span>
+                          <span className="text-xs font-black">+63</span>
                         </div>
                         <input
                           required
@@ -296,7 +298,7 @@ export default function ChatSupport() {
                           placeholder="NUMBER"
                           value={userInfo.contact}
                           onChange={(e) => setUserInfo({ ...userInfo, contact: e.target.value })}
-                          className="flex-grow bg-neutral-50 border-2 border-neutral-100 p-2.5 text-[10px] font-black uppercase tracking-widest focus:border-black outline-none transition-all placeholder:text-neutral-300"
+                          className="flex-grow bg-neutral-50 border-2 border-neutral-100 min-h-11 min-w-0 p-2.5 text-base font-bold focus:border-black outline-none transition-all placeholder:text-neutral-400"
                         />
                       </div>
                     </div>
@@ -309,7 +311,7 @@ export default function ChatSupport() {
                       />
                       <label
                         htmlFor="news"
-                        className="text-[8px] font-black uppercase tracking-widest text-neutral-500 cursor-pointer"
+                        className="text-2xs font-black uppercase tracking-widest text-neutral-500 cursor-pointer"
                       >
                         Join Newsletter
                       </label>
@@ -318,7 +320,7 @@ export default function ChatSupport() {
                     <button
                       type="submit"
                       disabled={!userInfo.name || !userInfo.email || !userInfo.contact}
-                      className={`w-full py-4 text-[10px] font-display font-black uppercase tracking-[0.3em] italic transition-all mt-2 ${
+                      className={`w-full min-h-12 py-3 text-xs font-display font-black uppercase tracking-[0.3em] italic transition-all mt-2 ${
                         userInfo.name && userInfo.email && userInfo.contact
                           ? "bg-black text-white cursor-pointer hover:bg-neutral-800 shadow-xl"
                           : "bg-neutral-100 text-neutral-300 cursor-not-allowed"
@@ -338,7 +340,7 @@ export default function ChatSupport() {
                       className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"}`}
                     >
                       <div
-                        className={`max-w-[90%] p-3 text-[10px] font-display font-black uppercase tracking-tight leading-relaxed italic ${
+                        className={`max-w-[90%] p-3 text-sm font-display font-black uppercase tracking-tight leading-snug italic ${
                           msg.sender === "user"
                             ? "bg-black text-white"
                             : "bg-neutral-100 text-black border border-neutral-200"
@@ -346,7 +348,7 @@ export default function ChatSupport() {
                       >
                         {msg.text}
                       </div>
-                      <span className="text-[6px] font-black text-neutral-300 mt-1 uppercase tracking-widest px-1">
+                      <span className="text-2xs font-black text-neutral-500 mt-1 uppercase tracking-widest px-1">
                         {msg.sender === "admin" ? "ADMIN" : msg.sender === "bot" ? "AI" : "YOU"} •{" "}
                         {msg.time}
                       </span>
@@ -354,7 +356,7 @@ export default function ChatSupport() {
                   ))}
                   {isTyping && (
                     <div className="bg-neutral-50 p-2 px-4 rounded-full self-start">
-                      <span className="text-[8px] font-black text-neutral-300 animate-pulse">
+                      <span className="text-2xs font-black text-neutral-500 animate-pulse">
                         DECODING...
                       </span>
                     </div>
@@ -374,21 +376,24 @@ export default function ChatSupport() {
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleSend(inputValue)}
                     placeholder="TYPE MESSAGE..."
-                    className="flex-grow bg-transparent text-[10px] font-black uppercase tracking-widest outline-none py-2"
+                    aria-label="Type a message"
+                    className="min-w-0 flex-grow bg-transparent py-2 text-base font-bold outline-none"
                   />
                   <button
+                    type="button"
+                    aria-label="Send message"
                     onClick={() => handleSend(inputValue)}
                     disabled={!inputValue.trim()}
-                    className="w-9 h-9 bg-black text-white flex items-center justify-center hover:bg-neutral-800 transition-colors disabled:opacity-20"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center bg-black text-white transition-colors hover:bg-neutral-800 disabled:opacity-20"
                   >
-                    <Send size={16} />
+                    <Send size={16} aria-hidden="true" />
                   </button>
                 </div>
               </div>
             )}
 
             {/* Bottom Navigation Bar */}
-            <div className="bg-neutral-50 border-t border-neutral-100 flex items-center justify-around py-4 shrink-0">
+            <div className="bg-neutral-50 border-t border-neutral-100 flex items-center justify-around py-2 shrink-0">
               {[
                 { label: "Home", icon: Home },
                 { label: "Message", icon: MessageSquare },
@@ -398,17 +403,17 @@ export default function ChatSupport() {
                 <button
                   key={item.label}
                   onClick={() => setActiveTab(item.label)}
-                  className={`flex flex-col items-center gap-1.5 transition-all ${
+                  className={`flex min-h-12 min-w-14 flex-col items-center justify-center gap-1.5 transition-all ${
                     activeTab === item.label
                       ? "text-black scale-110"
-                      : "text-neutral-300 hover:text-neutral-500"
+                      : "text-neutral-500 hover:text-black"
                   }`}
                 >
                   <item.icon
                     size={18}
                     className={activeTab === item.label ? "stroke-[3px]" : "stroke-[2px]"}
                   />
-                  <span className="text-[8px] font-black uppercase tracking-widest">
+                  <span className="text-2xs font-black uppercase tracking-widest">
                     {item.label}
                   </span>
                 </button>
