@@ -66,7 +66,7 @@ export default function CultureSection() {
                 src="/images/community/comm-8.jpg"
                 alt="Culture Showcase 01"
                 fill
-                className="object-cover relative z-10 grayscale hover:grayscale-0 transition-all duration-700"
+                className="object-cover relative z-10 hover-desktop:grayscale hover-desktop:hover:grayscale-0 transition-all duration-700"
               />
               <div className="absolute bottom-4 left-4 z-20 text-[10px] font-black uppercase tracking-widest bg-white text-black px-2 py-1">
                 CODE: STREET
@@ -84,7 +84,7 @@ export default function CultureSection() {
                 src="/images/community/comm-9.jpg"
                 alt="Culture Showcase 02"
                 fill
-                className="object-cover relative z-10 grayscale hover:grayscale-0 transition-all duration-700"
+                className="object-cover relative z-10 hover-desktop:grayscale hover-desktop:hover:grayscale-0 transition-all duration-700"
               />
               <div className="absolute top-4 right-4 z-20 text-[10px] font-black uppercase tracking-widest bg-white text-black px-2 py-1">
                 CODE: CULTURE

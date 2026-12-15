@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import ProductCard from "./ProductCard";
+import ProductList, { PRODUCT_GRID_CLASSES } from "./ProductList";
 import { useProducts } from "@/hooks/useProducts";
 
 export default function ProductGrid({ title }: { title: string }) {
@@ -16,7 +16,7 @@ export default function ProductGrid({ title }: { title: string }) {
     return (
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+          <div className={PRODUCT_GRID_CLASSES}>
             {Array.from({ length: 4 }).map((_, index) => (
               <div key={index} className="space-y-4">
                 <div className="aspect-[3/4] bg-neutral-100 animate-pulse" />
@@ -54,11 +54,7 @@ export default function ProductGrid({ title }: { title: string }) {
           </p>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <ProductList products={filteredProducts} />
 
         {filteredProducts.length === 0 && (
           <div className="py-16 text-center">

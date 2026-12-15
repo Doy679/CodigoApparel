@@ -69,11 +69,11 @@ export default function CollectionShowcase() {
                       alt={item.title}
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-1000"
+                      className="object-cover hover-desktop:grayscale hover-desktop:group-hover:grayscale-0 transition-all duration-1000"
                     />
                   </motion.div>
                 </AnimatePresence>
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                <div className="absolute inset-0 bg-black/20 opacity-0 hover-desktop:group-hover:opacity-100 transition-opacity pointer-events-none"></div>
               </div>
 
               <div className="space-y-2">

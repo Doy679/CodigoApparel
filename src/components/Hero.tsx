@@ -74,7 +74,7 @@ export default function Hero() {
       {shouldLoadVideo && (
         <button
           onClick={() => setIsMuted(!isMuted)}
-          className="absolute bottom-10 right-8 md:right-12 z-20 p-3 bg-black/20 hover:bg-black/40 backdrop-blur-md rounded-full border border-white/10 transition-all text-white/70 hover:text-white"
+          className="absolute bottom-10 left-4 md:left-8 z-20 inline-flex h-11 w-11 items-center justify-center bg-black/20 hover:bg-black/40 backdrop-blur-md rounded-full border border-white/10 transition-all text-white/70 hover:text-white"
           aria-label={isMuted ? "Unmute video" : "Mute video"}
         >
           {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}

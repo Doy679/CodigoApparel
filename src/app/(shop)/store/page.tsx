@@ -1,7 +1,7 @@
 "use client";
 
 import { useProducts } from "@/hooks/useProducts";
-import ProductCard from "@/components/ProductCard";
+import ProductList from "@/components/ProductList";
 import { useState, useMemo } from "react";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -61,11 +61,7 @@ export default function StorePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <ProductList products={filteredProducts} />
 
         {filteredProducts.length === 0 && (
           <div className="py-24 text-center">

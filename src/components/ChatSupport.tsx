@@ -189,12 +189,13 @@ export default function ChatSupport() {
   if (!mounted) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100]">
+    <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 z-[100]">
       {/* Floating Toggle Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="w-14 h-14 bg-black text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300"
+          aria-label="Open chat"
+          className="w-12 h-12 md:w-14 md:h-14 bg-black text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300"
         >
           <MessageCircle size={24} />
           <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white animate-pulse" />
@@ -208,7 +209,7 @@ export default function ChatSupport() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="absolute bottom-0 right-0 w-[320px] md:w-[360px] bg-white rounded-3xl shadow-2xl overflow-hidden border border-neutral-100 flex flex-col"
+            className="absolute bottom-0 right-0 w-[calc(100vw-2rem)] max-w-[320px] md:w-[360px] md:max-w-none bg-white rounded-3xl shadow-2xl overflow-hidden border border-neutral-100 flex flex-col"
             style={{ height: "550px" }}
           >
             {/* Header */}

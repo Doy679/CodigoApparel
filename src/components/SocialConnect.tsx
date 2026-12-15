@@ -11,9 +11,9 @@ export default function SocialConnect() {
   return (
     <section className="py-12 md:py-16 bg-neutral-50 overflow-hidden">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center max-w-4xl mx-auto">
           {/* Text Content */}
-          <div className="space-y-5 order-2 lg:order-1 text-center lg:text-left">
+          <div className="space-y-5 text-center md:text-left">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -33,7 +33,7 @@ export default function SocialConnect() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="text-[11px] md:text-xs text-neutral-600 max-w-xs mx-auto lg:mx-0 font-medium leading-relaxed"
+              className="text-[11px] md:text-xs text-neutral-600 max-w-xs mx-auto md:mx-0 font-medium leading-relaxed"
             >
               Stay encoded. Follow our official Facebook page for exclusive drops and community
               highlights.
@@ -50,7 +50,7 @@ export default function SocialConnect() {
                 href={fbLink}
                 target="_blank"
                 data-cursor="CONNECT"
-                className="inline-flex items-center gap-3 px-6 py-3.5 bg-black text-white text-[8px] font-black uppercase tracking-[0.3em] hover:bg-neutral-800 transition-all group"
+                className="inline-flex min-h-11 items-center gap-3 px-6 py-3.5 bg-black text-white text-[11px] font-black uppercase tracking-[0.3em] hover:bg-neutral-800 transition-all group"
               >
                 <svg
                   width="12"
@@ -70,13 +70,13 @@ export default function SocialConnect() {
             </motion.div>
           </div>
 
-          {/* QR Code Branded Image */}
+          {/* QR Code Branded Image: a QR code is no use on the phone you would scan it with */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative order-1 lg:order-2 flex justify-center lg:justify-end"
+            className="relative hidden md:flex justify-end"
           >
             <Link
               href={fbLink}

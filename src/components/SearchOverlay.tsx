@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Search } from "lucide-react";
 import { useProducts } from "@/hooks/useProducts";
-import ProductCard from "./ProductCard";
+import ProductList from "./ProductList";
 
 interface SearchOverlayProps {
   isOpen: boolean;
@@ -80,11 +80,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             {/* Results Section */}
             <div className="flex-grow overflow-y-auto custom-scrollbar pr-2">
               {query && filteredProducts.length > 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10">
-                  {filteredProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
+                <ProductList products={filteredProducts} />
               ) : query ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-20">
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-neutral-400 italic">
