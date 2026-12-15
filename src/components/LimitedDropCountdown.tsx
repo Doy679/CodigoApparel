@@ -43,7 +43,7 @@ export default function LimitedDropCountdown() {
           <p className="text-xs font-black uppercase tracking-[0.4em] text-neutral-400">
             Next Release
           </p>
-          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic italic-none">
+          <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter italic italic-none">
             THE CODE DROP
           </h2>
           <div className="w-16 h-1 bg-black mx-auto"></div>

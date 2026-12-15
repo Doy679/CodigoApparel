@@ -54,7 +54,7 @@ export default function RegisterPage() {
           Back to Login
         </Link>
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-black uppercase tracking-tighter italic mb-4">
+          <h1 className="text-4xl font-display font-black uppercase tracking-tighter italic mb-4">
             Join the Collective
           </h1>
           <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest">

@@ -40,7 +40,7 @@ export default function CartPage() {
           <div className="space-y-4">
             <div className="flex items-center gap-4">
               <ShoppingBag size={32} className="text-black" />
-              <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter italic leading-none">
+              <h1 className="text-4xl md:text-7xl font-display font-black uppercase tracking-tighter italic leading-none">
                 Your Cart
               </h1>
             </div>
@@ -112,7 +112,7 @@ export default function CartPage() {
                           <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-widest mb-1">
                             {item.category}
                           </p>
-                          <h3 className="text-2xl font-black uppercase italic tracking-tighter">
+                          <h3 className="text-2xl font-display font-black uppercase italic tracking-tighter">
                             {item.name}
                           </h3>
                         </div>
@@ -203,7 +203,7 @@ export default function CartPage() {
                   <span className="text-xs font-black uppercase tracking-widest">
                     Total Selection
                   </span>
-                  <span className="text-xl font-black italic tracking-tighter">
+                  <span className="text-xl font-display font-black italic tracking-tighter">
                     ₱{cartTotal.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
                   </span>
                 </div>

@@ -36,7 +36,7 @@ export default function LookbookPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter italic mb-4">
+          <h1 className="text-5xl md:text-8xl font-display font-black uppercase tracking-tighter italic mb-4">
             Editorial <br />{" "}
             <span className="text-transparent" style={{ WebkitTextStroke: "2px black" }}>
               Lookbook
@@ -78,7 +78,7 @@ export default function LookbookPage() {
               <p className="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-400 mb-4">
                 {editorial.subtitle}
               </p>
-              <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic mb-6 leading-none">
+              <h2 className="text-3xl md:text-5xl font-display font-black uppercase tracking-tighter italic mb-6 leading-none">
                 {editorial.title}
               </h2>
               <p className="text-sm text-neutral-600 mb-10 leading-relaxed">

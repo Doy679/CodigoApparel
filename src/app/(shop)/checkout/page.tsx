@@ -51,7 +51,9 @@ export default function CheckoutPage() {
             <CheckCircle2 size={80} className="text-black" />
           </div>
           <div className="space-y-4">
-            <h1 className="text-4xl font-black uppercase italic tracking-tighter">Order Decoded</h1>
+            <h1 className="text-4xl font-display font-black uppercase italic tracking-tighter">
+              Order Decoded
+            </h1>
             <p className="text-neutral-500 font-medium">
               Your package is being prepared for the street. You will receive a confirmation email
               shortly.
@@ -71,7 +73,7 @@ export default function CheckoutPage() {
   if (selectedItems.length === 0 && !isSuccess) {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4 gap-6">
-        <h1 className="text-2xl font-black uppercase italic tracking-tighter text-neutral-400">
+        <h1 className="text-2xl font-display font-black uppercase italic tracking-tighter text-neutral-400">
           No items selected for checkout
         </h1>
         <Link
@@ -95,7 +97,7 @@ export default function CheckoutPage() {
           Back to cart
         </Link>
 
-        <h1 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-none mb-16">
+        <h1 className="text-4xl md:text-6xl font-display font-black uppercase italic tracking-tighter leading-none mb-16">
           Checkout
         </h1>
 
@@ -263,7 +265,7 @@ export default function CheckoutPage() {
                     <Image src={item.image} alt={item.name} fill className="object-cover" />
                   </div>
                   <div className="flex-grow flex flex-col justify-center">
-                    <h4 className="text-[10px] font-black uppercase italic tracking-tighter">
+                    <h4 className="text-[10px] font-display font-black uppercase italic tracking-tighter">
                       {item.name}
                     </h4>
                     <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">
@@ -313,7 +315,7 @@ export default function CheckoutPage() {
                 </div>
               )}
 
-              <div className="flex justify-between text-lg font-black uppercase italic tracking-tighter border-t border-neutral-200 pt-4">
+              <div className="flex justify-between text-lg font-display font-black uppercase italic tracking-tighter border-t border-neutral-200 pt-4">
                 <span>Total</span>
                 <span>
                   ₱{(cartTotal - useCredits).toLocaleString("en-PH", { minimumFractionDigits: 2 })}

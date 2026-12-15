@@ -1,9 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo } from "react";
 import ProductList, { PRODUCT_GRID_CLASSES } from "./ProductList";
 import { useProducts } from "@/hooks/useProducts";
+import { Button } from "@/components/ui/Button";
+import { Container, Section } from "@/components/ui/Section";
+import SectionHeading, { SECTION_HEADING_GAP } from "@/components/ui/SectionHeading";
 
 export default function ProductGrid({ title }: { title: string }) {
   const { products, loading, error } = useProducts();
@@ -14,8 +16,8 @@ export default function ProductGrid({ title }: { title: string }) {
 
   if (loading) {
     return (
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4 md:px-8">
+      <Section>
+        <Container>
           <div className={PRODUCT_GRID_CLASSES}>
             {Array.from({ length: 4 }).map((_, index) => (
               <div key={index} className="space-y-4">
@@ -25,31 +27,26 @@ export default function ProductGrid({ title }: { title: string }) {
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
     );
   }
 
   return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex justify-between items-end mb-16">
-          <div className="space-y-4">
-            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter italic leading-none">
-              {title}
-            </h2>
-            <div className="w-16 h-1 bg-black"></div>
-          </div>
-          <Link
-            href="/store"
-            className="text-[10px] font-black uppercase tracking-widest border-b-2 border-transparent hover:border-black transition-all pb-1"
-          >
+    <Section>
+      <Container>
+        {/* Title left, link right. On narrow screens the link drops under the title. */}
+        <div
+          className={`flex flex-wrap items-end justify-between gap-x-8 gap-y-2 ${SECTION_HEADING_GAP}`}
+        >
+          <SectionHeading size="row" title={title} />
+          <Button variant="link" href="/store">
             View All Products
-          </Link>
+          </Button>
         </div>
 
         {error && (
-          <p className="mb-8 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+          <p className="mb-8 text-sm text-neutral-500">
             Live catalog unavailable. Showing saved products.
           </p>
         )}
@@ -58,12 +55,10 @@ export default function ProductGrid({ title }: { title: string }) {
 
         {filteredProducts.length === 0 && (
           <div className="py-16 text-center">
-            <p className="text-xs font-black uppercase tracking-widest text-neutral-400">
-              No products available right now.
-            </p>
+            <p className="text-sm font-medium text-neutral-500">No products available right now.</p>
           </div>
         )}
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

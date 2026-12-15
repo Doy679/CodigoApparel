@@ -35,7 +35,7 @@ export default function StorePage() {
 
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div className="space-y-4">
-            <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter italic leading-none">
+            <h1 className="text-4xl md:text-7xl font-display font-black uppercase tracking-tighter italic leading-none">
               The Store
             </h1>
             <div className="w-16 h-1 bg-black"></div>

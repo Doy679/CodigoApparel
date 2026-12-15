@@ -36,7 +36,7 @@ export default function CollectionsPage() {
         </Link>
 
         <div className="mb-24">
-          <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter italic leading-none mb-6">
+          <h1 className="text-5xl md:text-8xl font-display font-black uppercase tracking-tighter italic leading-none mb-6">
             Collections
           </h1>
           <div className="w-24 h-1 bg-black mb-6"></div>
@@ -74,7 +74,7 @@ export default function CollectionsPage() {
                 <span className="inline-block border border-black px-4 py-2 text-[10px] font-black uppercase tracking-widest">
                   {collection.year}
                 </span>
-                <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none">
+                <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter italic leading-none">
                   {collection.title}
                 </h2>
                 <p className="text-neutral-600 text-sm leading-relaxed max-w-md">

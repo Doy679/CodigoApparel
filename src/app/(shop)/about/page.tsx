@@ -40,7 +40,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none mb-8"
+            className="text-5xl md:text-8xl font-display font-black uppercase italic tracking-tighter leading-none mb-8"
           >
             The Story <br /> <span className="text-neutral-300">of the Code</span>
           </motion.h1>
@@ -78,7 +78,7 @@ export default function AboutPage() {
             className="space-y-8"
           >
             <motion.div variants={fadeIn} className="space-y-4">
-              <h2 className="text-3xl font-black uppercase italic tracking-tighter">
+              <h2 className="text-3xl font-display font-black uppercase italic tracking-tighter">
                 Born in the Grit
               </h2>
               <p className="text-neutral-600 leading-relaxed font-medium">
@@ -89,7 +89,7 @@ export default function AboutPage() {
             </motion.div>
 
             <motion.div variants={fadeIn} className="space-y-4">
-              <h2 className="text-3xl font-black uppercase italic tracking-tighter">
+              <h2 className="text-3xl font-display font-black uppercase italic tracking-tighter">
                 Beyond the Print
               </h2>
               <p className="text-neutral-600 leading-relaxed font-medium">
@@ -111,7 +111,7 @@ export default function AboutPage() {
             className="space-y-8 lg:order-1 order-2"
           >
             <motion.div variants={fadeIn} className="space-y-4">
-              <h2 className="text-3xl font-black uppercase italic tracking-tighter">
+              <h2 className="text-3xl font-display font-black uppercase italic tracking-tighter">
                 The Stitched Standard
               </h2>
               <p className="text-neutral-600 leading-relaxed font-medium">
@@ -158,7 +158,7 @@ export default function AboutPage() {
             <div className="w-16 h-16 bg-black text-white flex items-center justify-center rounded-full">
               <Zap size={24} />
             </div>
-            <h3 className="text-xl font-black uppercase italic tracking-tighter">
+            <h3 className="text-xl font-display font-black uppercase italic tracking-tighter">
               Self Expression
             </h3>
             <p className="text-sm text-neutral-500 font-medium">
@@ -177,7 +177,7 @@ export default function AboutPage() {
             <div className="w-16 h-16 bg-black text-white flex items-center justify-center rounded-full">
               <Shield size={24} />
             </div>
-            <h3 className="text-xl font-black uppercase italic tracking-tighter">
+            <h3 className="text-xl font-display font-black uppercase italic tracking-tighter">
               Uncompromised Quality
             </h3>
             <p className="text-sm text-neutral-500 font-medium">
@@ -196,7 +196,9 @@ export default function AboutPage() {
             <div className="w-16 h-16 bg-black text-white flex items-center justify-center rounded-full">
               <Users size={24} />
             </div>
-            <h3 className="text-xl font-black uppercase italic tracking-tighter">The Collective</h3>
+            <h3 className="text-xl font-display font-black uppercase italic tracking-tighter">
+              The Collective
+            </h3>
             <p className="text-sm text-neutral-500 font-medium">
               We don&apos;t follow trends; we decode them. Join the collective of individuals living
               by the code.
@@ -211,7 +213,7 @@ export default function AboutPage() {
           viewport={{ once: true }}
           className="text-center py-24 bg-neutral-900 text-white"
         >
-          <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter mb-8">
+          <h2 className="text-4xl md:text-6xl font-display font-black uppercase italic tracking-tighter mb-8">
             Ready to Decode?
           </h2>
           <Link

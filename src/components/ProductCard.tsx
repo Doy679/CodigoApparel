@@ -15,7 +15,7 @@ const IMAGE_SIZES = "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
 
 // 44px tall, 11px label: the minimum comfortable tap target and text size.
 const ACTION_BUTTON =
-  "min-h-11 px-1 py-1.5 text-[11px] font-black uppercase tracking-wider leading-none transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer border border-black";
+  "min-h-11 px-1 py-1.5 text-2xs font-black uppercase tracking-wider leading-none transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer border border-black";
 
 export default function ProductCard({ product }: { product: Product }) {
   const router = useRouter();
@@ -108,7 +108,7 @@ export default function ProductCard({ product }: { product: Product }) {
           {/* Labels */}
           {product.isNew && (
             <div className="absolute top-2 left-2 md:top-4 md:left-4 z-10">
-              <span className="bg-black text-white text-[11px] font-black uppercase tracking-widest px-2 py-1 md:px-3 md:py-1.5">
+              <span className="bg-black text-white text-2xs font-black uppercase tracking-widest px-2 py-1 md:px-3 md:py-1.5">
                 New Drop
               </span>
             </div>
@@ -116,12 +116,15 @@ export default function ProductCard({ product }: { product: Product }) {
         </Link>
 
         <div className="col-start-1 row-start-2 flex flex-col gap-1 px-0.5 md:px-1">
-          <p className="text-[11px] text-neutral-400 font-bold uppercase tracking-widest">
+          <p className="text-2xs text-neutral-400 font-bold uppercase tracking-widest">
             {product.category}
           </p>
           <div className="flex flex-col gap-0.5 lg:flex-row lg:justify-between lg:items-start lg:gap-3">
-            <h3 className="text-sm font-black uppercase tracking-tighter leading-tight hover:opacity-60 transition-opacity italic">
-              <Link href={`/product/${product.id}`}>{product.name}</Link>
+            <h3 className="text-sm font-display font-black uppercase tracking-tighter leading-tight hover:opacity-60 transition-opacity italic">
+              {/* Padding with a matching negative margin: a 44px tap area without moving the text. */}
+              <Link href={`/product/${product.id}`} className="-my-3.5 inline-block py-3.5">
+                {product.name}
+              </Link>
             </h3>
             <p className="text-sm font-bold tracking-tight text-neutral-900 lg:shrink-0">
               ₱{product.price.toLocaleString("en-PH", { minimumFractionDigits: 2 })}

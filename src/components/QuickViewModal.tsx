@@ -102,7 +102,7 @@ export default function QuickViewModal({ product, isOpen, onClose }: QuickViewMo
                 <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-widest mb-2">
                   {product.category}
                 </p>
-                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter italic leading-none mb-4">
+                <h2 className="text-3xl md:text-5xl font-display font-black uppercase tracking-tighter italic leading-none mb-4">
                   {product.name}
                 </h2>
                 <p className="text-xl font-bold tracking-tight mb-8">

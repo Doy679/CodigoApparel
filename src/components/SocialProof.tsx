@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAdminStore } from "@/store/useAdminStore";
+import { Container, Section } from "@/components/ui/Section";
+import SectionHeading, { SECTION_HEADING_GAP } from "@/components/ui/SectionHeading";
 
 export default function SocialProof() {
   const communityImages = useAdminStore((state) => state.communityImages);
@@ -28,21 +30,17 @@ export default function SocialProof() {
   };
 
   return (
-    <section className="py-24 bg-white overflow-hidden">
-      <div className="container mx-auto px-4 md:px-8 mb-16">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="space-y-4 text-center md:text-left">
-            <h2 className="text-4xl md:text-6xl font-black uppercase italic leading-none">
-              COMMUNITY CODE
-            </h2>
-            <div className="w-16 h-1 bg-black mx-auto md:mx-0"></div>
-          </div>
-          <div className="flex items-center gap-4 text-xs font-black uppercase tracking-widest text-neutral-400">
-            <Camera size={18} />
+    <Section className="overflow-hidden">
+      <Container className={SECTION_HEADING_GAP}>
+        {/* Left aligned on every screen size, like the product rows. */}
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <SectionHeading title="COMMUNITY CODE" />
+          <p className="flex items-center gap-3 text-xs font-black uppercase tracking-widest text-neutral-500">
+            <Camera size={18} aria-hidden="true" />
             #CODIGOSTREET
-          </div>
+          </p>
         </div>
-      </div>
+      </Container>
 
       <div className="flex whitespace-nowrap overflow-hidden select-none border-y border-neutral-100 py-8">
         <div className="community-strip flex gap-6 pr-6 items-center">
@@ -63,7 +61,7 @@ export default function SocialProof() {
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white gap-2 z-10 pointer-events-none">
                 <Camera size={24} />
-                <span className="text-[10px] font-black uppercase tracking-widest">View Post</span>
+                <span className="text-2xs font-black uppercase tracking-widest">View Post</span>
               </div>
             </div>
           ))}
@@ -127,7 +125,7 @@ export default function SocialProof() {
         )}
       </AnimatePresence>
 
-      <div className="container mx-auto px-4 md:px-8 mt-16 text-center">
+      <Container className="mt-10 md:mt-16 text-center">
         <div className="flex items-center justify-center gap-8 w-full border-t border-neutral-100 pt-12">
           <div className="flex items-center gap-2 group cursor-pointer hover:opacity-60 transition-opacity">
             <span className="text-xs font-black uppercase tracking-[0.2em]">1.2K+ CUSTOMERS</span>
@@ -138,7 +136,7 @@ export default function SocialProof() {
             </span>
           </div>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

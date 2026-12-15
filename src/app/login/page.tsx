@@ -69,7 +69,9 @@ function LoginForm() {
           Back to Store
         </Link>
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-black uppercase tracking-tighter italic mb-4">Decode In</h1>
+          <h1 className="text-4xl font-display font-black uppercase tracking-tighter italic mb-4">
+            Decode In
+          </h1>
           <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest">
             Enter your credentials to access the collective.
           </p>

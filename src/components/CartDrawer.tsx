@@ -69,7 +69,7 @@ export default function CartDrawer() {
                     <div className="flex-grow flex flex-col justify-between py-1">
                       <div className="space-y-1">
                         <div className="flex justify-between items-start">
-                          <h4 className="text-[9px] font-black uppercase italic tracking-tighter">
+                          <h4 className="text-[9px] font-display font-black uppercase italic tracking-tighter">
                             {item.name}
                           </h4>
                           <button

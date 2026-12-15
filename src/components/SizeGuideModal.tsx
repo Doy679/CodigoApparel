@@ -40,7 +40,7 @@ export default function SizeGuideModal({ isOpen, onClose }: SizeGuideModalProps)
           >
             <div className="flex justify-between items-start mb-6 border-b border-neutral-100 pb-4">
               <div>
-                <h2 className="text-2xl font-black uppercase tracking-tighter italic flex items-center gap-2">
+                <h2 className="text-2xl font-display font-black uppercase tracking-tighter italic flex items-center gap-2">
                   <Ruler size={24} /> Size Guide
                 </h2>
                 <p className="text-xs text-neutral-500 mt-1 uppercase tracking-widest font-bold">

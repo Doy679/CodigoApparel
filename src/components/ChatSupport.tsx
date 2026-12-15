@@ -216,7 +216,7 @@ export default function ChatSupport() {
             <div className="bg-black text-white p-5 shrink-0">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-white/10 flex items-center justify-center rounded-full italic font-black text-[10px] border border-white/20">
+                  <div className="w-8 h-8 bg-white/10 flex items-center justify-center rounded-full italic font-display font-black text-[10px] border border-white/20">
                     CDG
                   </div>
                   <div>
@@ -318,7 +318,7 @@ export default function ChatSupport() {
                     <button
                       type="submit"
                       disabled={!userInfo.name || !userInfo.email || !userInfo.contact}
-                      className={`w-full py-4 text-[10px] font-black uppercase tracking-[0.3em] italic transition-all mt-2 ${
+                      className={`w-full py-4 text-[10px] font-display font-black uppercase tracking-[0.3em] italic transition-all mt-2 ${
                         userInfo.name && userInfo.email && userInfo.contact
                           ? "bg-black text-white cursor-pointer hover:bg-neutral-800 shadow-xl"
                           : "bg-neutral-100 text-neutral-300 cursor-not-allowed"
@@ -338,7 +338,7 @@ export default function ChatSupport() {
                       className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"}`}
                     >
                       <div
-                        className={`max-w-[90%] p-3 text-[10px] font-black uppercase tracking-tight leading-relaxed italic ${
+                        className={`max-w-[90%] p-3 text-[10px] font-display font-black uppercase tracking-tight leading-relaxed italic ${
                           msg.sender === "user"
                             ? "bg-black text-white"
                             : "bg-neutral-100 text-black border border-neutral-200"

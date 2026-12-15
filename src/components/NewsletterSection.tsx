@@ -20,13 +20,12 @@ export default function NewsletterSection() {
 
   return (
     <section className="py-32 bg-black text-white relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay bg-neutral-900">
-      </div>
+      <div className="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay bg-neutral-900"></div>
 
       <div className="container mx-auto px-4 md:px-8 relative z-10">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-12 items-center">
           <div className="flex-1 space-y-6 text-center md:text-left">
-            <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter italic leading-none">
+            <h2 className="text-5xl md:text-7xl font-display font-black uppercase tracking-tighter italic leading-none">
               Join The <br className="hidden md:block" /> Syndicate
             </h2>
             <p className="text-sm md:text-base font-bold uppercase tracking-widest text-neutral-400 max-w-md">

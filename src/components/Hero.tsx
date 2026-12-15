@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import HeroMedia from "@/components/HeroMedia";
+import { Button } from "@/components/ui/Button";
+import { CONTAINER } from "@/components/ui/Section";
 
 export default function Hero() {
   return (
@@ -12,7 +13,7 @@ export default function Hero() {
 
       {/* Upright screens show the clip full height, so the text sits low and leaves the shirt
           and its CODIGO patch clear. */}
-      <div className="container mx-auto px-4 md:px-8 relative z-10 text-center pt-16 portrait:pt-0 portrait:pb-16">
+      <div className={`${CONTAINER} relative z-10 text-center pt-16 portrait:pt-0 portrait:pb-16`}>
         <div className="space-y-4 landscape:space-y-6">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -29,7 +30,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 0.2, y: 0 }}
               transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="text-5xl md:text-7xl lg:text-9xl font-black tracking-tighter uppercase italic leading-none absolute -bottom-1 -right-1 md:-bottom-2 md:-right-2 text-transparent [webkit-text-stroke:1px_white] select-none pointer-events-none"
+              className="text-5xl md:text-7xl lg:text-9xl font-display font-black tracking-tighter uppercase italic leading-none absolute -bottom-1 -right-1 md:-bottom-2 md:-right-2 text-transparent [webkit-text-stroke:1px_white] select-none pointer-events-none"
             >
               Street <br /> & Culture
             </motion.h1>
@@ -38,7 +39,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="text-5xl md:text-7xl lg:text-9xl font-black tracking-tighter uppercase italic leading-none relative z-10"
+              className="text-5xl md:text-7xl lg:text-9xl font-display font-black tracking-tighter uppercase italic leading-none relative z-10"
             >
               Street <br /> & Culture
             </motion.h1>
@@ -59,19 +60,17 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.8 }}
             className="pt-4 landscape:pt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link
-              href="/store"
-              className="px-10 py-4 bg-white text-black text-xs font-black uppercase tracking-widest hover:bg-neutral-200 transition-colors flex items-center gap-2 group"
-            >
+            <Button href="/store" tone="light" className="group">
               SHOP THE DROP
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              href="/about"
-              className="px-10 py-4 border border-white/20 text-white text-xs font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all"
-            >
+              <ArrowRight
+                size={16}
+                aria-hidden="true"
+                className="group-hover:translate-x-1 transition-transform"
+              />
+            </Button>
+            <Button href="/about" variant="secondary" tone="light">
               OUR STORY
-            </Link>
+            </Button>
           </motion.div>
         </div>
       </div>
@@ -83,7 +82,7 @@ export default function Hero() {
         transition={{ delay: 1.2, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex portrait:hidden flex-col items-center gap-2"
       >
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Scroll</span>
+        <span className="text-2xs font-bold uppercase tracking-[0.2em]">Scroll</span>
         <div className="w-px h-12 bg-white/40"></div>
       </motion.div>
     </section>

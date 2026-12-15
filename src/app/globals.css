@@ -10,8 +10,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans-stack);
+  /* Type. font-display: heavy italic uppercase headings. font-body: everything else. */
+  --font-display: var(--font-archivo), var(--font-sans-stack);
+  --font-body: var(--font-inter), var(--font-sans-stack);
+  --font-sans: var(--font-inter), var(--font-sans-stack);
   --font-mono: var(--font-mono-stack);
+  /* 11px: the smallest text on the site. Eyebrow labels and badges only. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
 }
 
 /*
@@ -24,7 +30,12 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    @apply font-sans;
+    @apply font-body;
+  }
+
+  /* Display headings run slightly wide, close to the heavy extended look the site had. */
+  .font-display {
+    font-stretch: 112%;
   }
 }
 

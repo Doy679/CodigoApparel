@@ -78,9 +78,7 @@ export default function Header() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          headerMode === "solid"
-            ? "bg-white/90 backdrop-blur-md py-1.5 text-black border-b border-gray-100"
-            : "bg-transparent py-2.5 text-white"
+          headerMode === "solid" ? "bg-black py-1.5 text-white" : "bg-transparent py-2.5 text-white"
         }`}
       >
         <div className="container mx-auto px-4 md:px-8">
@@ -95,12 +93,12 @@ export default function Header() {
               >
                 {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
-              <nav className="hidden lg:flex items-center gap-10 text-[10px] font-black uppercase tracking-[0.3em]">
+              <nav className="hidden lg:flex items-center gap-4 xl:gap-10 text-xs font-black uppercase tracking-widest xl:tracking-[0.2em]">
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="hover:text-neutral-400 transition-colors"
+                    className="inline-flex min-h-11 items-center hover:text-neutral-400 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -111,7 +109,7 @@ export default function Header() {
             <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
               <Link
                 href="/"
-                className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase italic leading-none"
+                className="inline-flex min-h-11 items-center text-2xl sm:text-3xl md:text-4xl font-display font-black tracking-tighter uppercase italic leading-none"
               >
                 Codigo
               </Link>
@@ -136,16 +134,14 @@ export default function Header() {
                 {visibleCartCount > 0 && (
                   <span
                     aria-hidden="true"
-                    className={`md:hidden absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-black leading-[18px] text-center ${
-                      headerMode === "solid" ? "bg-black text-white" : "bg-white text-black"
-                    }`}
+                    className="md:hidden absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-white text-black text-2xs font-black leading-[18px] text-center"
                   >
                     {visibleCartCount}
                   </span>
                 )}
                 <span
                   aria-hidden="true"
-                  className="hidden md:inline text-[11px] font-black uppercase tracking-widest"
+                  className="hidden md:inline text-xs font-black uppercase tracking-widest"
                 >
                   ({visibleCartCount})
                 </span>
@@ -170,7 +166,7 @@ export default function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-white pt-24"
+            className="fixed inset-0 z-40 bg-black text-white pt-24"
           >
             <nav className="flex flex-col items-center gap-8 p-12">
               {navLinks.map((link, i) => (
@@ -183,7 +179,7 @@ export default function Header() {
                   <Link
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-4xl font-black uppercase italic tracking-tighter hover:text-neutral-400 transition-colors"
+                    className="inline-block py-1 text-4xl font-display font-black uppercase italic tracking-tighter hover:text-neutral-400 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -220,7 +216,7 @@ export default function Header() {
                 transition={{ delay: 0.5 }}
                 className="mt-auto pt-12 text-center"
               >
-                <p className="text-[8px] font-black uppercase tracking-[0.5em] text-neutral-300">
+                <p className="text-2xs font-black uppercase tracking-[0.3em] text-neutral-500">
                   Codigo Street & Culture © 2026
                 </p>
               </motion.div>

@@ -33,7 +33,7 @@ export default async function AccountPage() {
       <div className="container mx-auto px-4 md:px-8 max-w-4xl">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8 border-b border-neutral-100 pb-8">
           <div className="space-y-4">
-            <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none">
+            <h1 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter italic leading-none">
               The Code
             </h1>
             <div className="w-16 h-1 bg-black"></div>
@@ -92,7 +92,7 @@ export default async function AccountPage() {
                           <p className="text-[8px] font-bold uppercase tracking-widest text-neutral-400 mb-1">
                             Order ID
                           </p>
-                          <p className="text-[10px] font-black uppercase tracking-tighter italic">
+                          <p className="text-[10px] font-display font-black uppercase tracking-tighter italic">
                             #{order.id.slice(-8).toUpperCase()}
                           </p>
                         </div>
@@ -129,7 +129,7 @@ export default async function AccountPage() {
                         <p className="text-[8px] font-bold uppercase tracking-widest text-neutral-400">
                           {new Date(order.createdAt).toLocaleDateString()}
                         </p>
-                        <p className="text-xs font-black uppercase tracking-tight italic">
+                        <p className="text-xs font-display font-black uppercase tracking-tight italic">
                           Total: ₱{order.total.toLocaleString("en-PH")}
                         </p>
                       </div>
@@ -164,10 +164,10 @@ export default async function AccountPage() {
                     Culture Credits
                   </p>
                   <div className="flex items-center justify-between">
-                    <p className="text-2xl font-black uppercase tracking-tight italic">
+                    <p className="text-2xl font-display font-black uppercase tracking-tight italic">
                       ₱{(user?.credits || 0).toLocaleString()}
                     </p>
-                    <div className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-[10px] font-black italic">
+                    <div className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-[10px] font-display font-black italic">
                       C
                     </div>
                   </div>

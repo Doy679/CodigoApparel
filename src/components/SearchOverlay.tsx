@@ -70,7 +70,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 placeholder="SEARCH PRODUCTS..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full bg-transparent border-b-2 border-black py-4 md:py-6 text-2xl md:text-4xl font-black uppercase italic tracking-tighter placeholder:text-neutral-100 focus:outline-none transition-all"
+                className="w-full bg-transparent border-b-2 border-black py-4 md:py-6 text-2xl md:text-4xl font-display font-black uppercase italic tracking-tighter placeholder:text-neutral-100 focus:outline-none transition-all"
               />
               <div className="absolute right-0 top-1/2 -translate-y-1/2 text-neutral-200">
                 <Search size={24} className="md:w-8 md:h-8" />
@@ -83,7 +83,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 <ProductList products={filteredProducts} />
               ) : query ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-20">
-                  <p className="text-xs font-black uppercase tracking-[0.2em] text-neutral-400 italic">
+                  <p className="text-xs font-display font-black uppercase tracking-[0.2em] text-neutral-400 italic">
                     No decodes found for &quot;{query}&quot;
                   </p>
                 </div>

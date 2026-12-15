@@ -175,7 +175,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-neutral-400">
                 {product.category}
               </p>
-              <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none">
+              <h1 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tighter italic leading-none">
                 {product.name}
               </h1>
               <p className="text-2xl font-black mt-4">

@@ -3,9 +3,14 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CULTURE_SHOWCASES } from "@/data/site-content";
+import { Button } from "@/components/ui/Button";
+import { Container, Section } from "@/components/ui/Section";
+import SectionHeading, {
+  SECTION_HEADING_GAP,
+  TITLE_SECOND_TONE
+} from "@/components/ui/SectionHeading";
 
 export default function CollectionShowcase() {
   const [flipIndex, setFlipIndex] = useState(0);
@@ -23,25 +28,19 @@ export default function CollectionShowcase() {
   }, []);
 
   return (
-    <section className="py-32 bg-[#0a0a0a] text-white overflow-hidden">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex flex-col items-center text-center mb-24 space-y-6">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 0.4 }}
-            className="text-[10px] font-black uppercase tracking-[0.6em]"
-          >
-            Curated Selection
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-7xl font-black uppercase italic tracking-tighter leading-none"
-          >
-            THE CULTURE <br /> <span className="text-neutral-600 italic">COLLECTIVE</span>
-          </motion.h2>
-          <div className="w-12 h-px bg-white/20"></div>
-        </div>
+    <Section tone="ink" className="overflow-hidden">
+      <Container>
+        {/* This section is centred on every screen size, and its cards step down on desktop. */}
+        <SectionHeading
+          align="center"
+          eyebrow="Curated Selection"
+          title={
+            <>
+              THE CULTURE <br /> <span className={TITLE_SECOND_TONE}>COLLECTIVE</span>
+            </>
+          }
+          className={SECTION_HEADING_GAP}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 lg:gap-12">
           {CULTURE_SHOWCASES.map((item, index) => (
@@ -77,11 +76,11 @@ export default function CollectionShowcase() {
               </div>
 
               <div className="space-y-2">
-                <span className="text-[9px] font-black uppercase tracking-widest text-neutral-500">
+                <span className="text-2xs font-black uppercase tracking-widest text-neutral-500">
                   {item.label}
                 </span>
                 <div className="flex justify-between items-center">
-                  <h3 className="text-lg font-black uppercase italic tracking-tighter">
+                  <h3 className="text-lg font-display font-black uppercase italic tracking-tighter">
                     {item.title}
                   </h3>
                   <div className="w-6 h-px bg-white/10 group-hover:w-12 transition-all"></div>
@@ -91,16 +90,13 @@ export default function CollectionShowcase() {
           ))}
         </div>
 
-        <div className="mt-32 flex justify-center">
-          <Link
-            href="/store"
-            className="px-12 py-5 bg-white text-black text-xs font-black uppercase tracking-[0.3em] hover:bg-neutral-200 transition-all flex items-center gap-3"
-          >
+        <div className="mt-12 md:mt-16 flex justify-center">
+          <Button href="/store" tone="light">
             EXPLORE THE VAULT
-            <ArrowRight size={16} />
-          </Link>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Button>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
