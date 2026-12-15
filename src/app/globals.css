@@ -40,8 +40,9 @@
 }
 
 @layer utilities {
+  /* The STREET & CULTURE banner. One full loop of the text. A bigger number is slower. */
   .animate-marquee {
-    animation: marquee 20s linear infinite;
+    animation: marquee 60s linear infinite;
   }
 
   .animate-fade-in {

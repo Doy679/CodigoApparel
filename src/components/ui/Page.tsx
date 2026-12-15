@@ -10,6 +10,14 @@ const PAGE_SPACING_FLUSH = "pt-24 md:pt-32";
 /** The one narrow column, for sign-in style forms. */
 const NARROW = "mx-auto w-full max-w-md px-4";
 
+/**
+ * Cut off anything that sticks out past the left or right edge of the screen, such as a block
+ * that slides in from the side and starts off screen. Without it the page can be scrolled
+ * sideways until that block has slid into place. "clip" rather than "hidden" so sticky elements
+ * inside the page keep working.
+ */
+const CLIP_SIDES = "overflow-x-clip";
+
 export type PageTone = "white" | "muted";
 
 const TONES: Record<PageTone, string> = {
@@ -30,7 +38,7 @@ export function Page({ width = "wide", tone = "white", flush = false, children }
   const spacing = flush ? PAGE_SPACING_FLUSH : `min-h-screen ${PAGE_SPACING}`;
 
   return (
-    <div className={`${TONES[tone]} ${spacing}`}>
+    <div className={`${TONES[tone]} ${spacing} ${CLIP_SIDES}`}>
       <div className={width === "narrow" ? NARROW : CONTAINER}>{children}</div>
     </div>
   );
