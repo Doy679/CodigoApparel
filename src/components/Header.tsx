@@ -13,6 +13,9 @@ import { motion, AnimatePresence } from "framer-motion";
 const ICON_BUTTON_BOX =
   "h-11 w-11 items-center justify-center hover:text-neutral-400 transition-colors";
 const ICON_BUTTON = `inline-flex ${ICON_BUTTON_BOX}`;
+// Account and Cart in the phone menu: an icon with its word beside it.
+const MENU_ACTION =
+  "inline-flex min-h-11 items-center gap-2 px-3 text-xs font-black uppercase tracking-widest hover:text-neutral-400 transition-colors";
 
 export default function Header() {
   const pathname = usePathname();
@@ -69,7 +72,7 @@ export default function Header() {
     { href: "/store", label: "Store" },
     { href: "/collections", label: "Collections" },
     { href: "/lookbook", label: "Lookbook" },
-    { href: "/about", label: "Manifesto" }
+    { href: "/about", label: "Our Story" }
   ];
 
   const headerMode = getHeaderMode({ pathname, isScrolled, isMobileMenuOpen });
@@ -150,9 +153,12 @@ export default function Header() {
               <Link
                 href="/account"
                 aria-label="Account"
-                className={`hidden sm:inline-flex ${ICON_BUTTON_BOX}`}
+                className={`hidden sm:inline-flex ${ICON_BUTTON_BOX} xl:w-auto xl:gap-2 xl:px-3`}
               >
-                <User size={18} />
+                <User size={18} aria-hidden="true" />
+                <span className="hidden xl:inline text-xs font-black uppercase tracking-widest">
+                  Account
+                </span>
               </Link>
             </div>
           </div>
@@ -196,17 +202,19 @@ export default function Header() {
                   href="/account"
                   onClick={() => setIsMobileMenuOpen(false)}
                   aria-label="Account"
-                  className={ICON_BUTTON}
+                  className={MENU_ACTION}
                 >
-                  <User size={24} />
+                  <User size={20} aria-hidden="true" />
+                  Account
                 </Link>
                 <Link
                   href="/cart"
                   onClick={() => setIsMobileMenuOpen(false)}
                   aria-label={cartLabel}
-                  className={ICON_BUTTON}
+                  className={MENU_ACTION}
                 >
-                  <ShoppingBag size={24} />
+                  <ShoppingBag size={20} aria-hidden="true" />
+                  Cart
                 </Link>
               </motion.div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { products as fallbackProducts, type Product } from "@/data/products";
+import { normalizeProductName } from "@/lib/productName";
 import { useAdminStore } from "@/store/useAdminStore";
 import { useEffect, useState } from "react";
 
@@ -20,7 +21,13 @@ const normalizeProducts = (value: unknown): Product[] => {
     );
   });
 
-  return products.length > 0 ? products : fallbackProducts;
+  if (products.length === 0) return fallbackProducts;
+
+  // One casing for product names, whatever was typed into the catalogue.
+  return products.map((product) => {
+    const name = normalizeProductName(product.name);
+    return name === product.name ? product : { ...product, name };
+  });
 };
 
 const fetchProductsOnce = async () => {

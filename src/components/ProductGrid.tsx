@@ -3,16 +3,30 @@
 import { useMemo } from "react";
 import ProductList, { PRODUCT_GRID_CLASSES } from "./ProductList";
 import { useProducts } from "@/hooks/useProducts";
+import { selectRowProducts, type ProductRowSource } from "@/lib/productRows";
 import { Button } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Section";
 import SectionHeading, { SECTION_HEADING_GAP } from "@/components/ui/SectionHeading";
 
-export default function ProductGrid({ title }: { title: string }) {
+interface ProductGridProps {
+  title: string;
+  /** Which products the row shows. */
+  source?: ProductRowSource;
+  /** Render nothing at all when the row has no products (and while it is loading). */
+  hideWhenEmpty?: boolean;
+}
+
+export default function ProductGrid({
+  title,
+  source = "all",
+  hideWhenEmpty = false
+}: ProductGridProps) {
   const { products, loading, error } = useProducts();
-  const filteredProducts = useMemo(() => {
-    if (title === "New Drops") return products.filter((p) => p.isNew);
-    return products;
-  }, [products, title]);
+  const filteredProducts = useMemo(() => selectRowProducts(products, source), [products, source]);
+
+  if (hideWhenEmpty && (loading || filteredProducts.length === 0)) {
+    return null;
+  }
 
   if (loading) {
     return (

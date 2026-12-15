@@ -1,3 +1,4 @@
+import { normalizeProductName } from "@/lib/productName";
 import { LayoutDashboard, LogOut, Package, ShoppingBag, User } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
@@ -120,7 +121,7 @@ export default function AccountView({
                               className="mt-1 shrink-0 text-neutral-400"
                             />
                             <span className="font-medium">
-                              {`${item.name}${item.size ? ` (${item.size})` : ""} x ${item.quantity}`}
+                              {`${normalizeProductName(item.name)}${item.size ? ` (${item.size})` : ""} x ${item.quantity}`}
                             </span>
                           </span>
                           <span className="shrink-0 font-black">{formatPeso(item.price)}</span>

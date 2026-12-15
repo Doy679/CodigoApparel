@@ -25,16 +25,17 @@ export default function Hero() {
           </motion.p>
 
           <div className="relative inline-block landscape:mb-4">
-            {/* Shadow Layer (Outline) */}
-            <motion.h1
+            {/* Shadow Layer (Outline): decoration only, hidden from screen readers */}
+            <motion.span
+              aria-hidden="true"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 0.2, y: 0 }}
               transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="text-5xl md:text-7xl lg:text-9xl font-display font-black tracking-tighter uppercase italic leading-none absolute -bottom-1 -right-1 md:-bottom-2 md:-right-2 text-transparent [webkit-text-stroke:1px_white] select-none pointer-events-none"
+              className="text-5xl md:text-7xl lg:text-9xl font-display font-black tracking-tighter uppercase italic leading-none block absolute -bottom-1 -right-1 md:-bottom-2 md:-right-2 text-transparent [webkit-text-stroke:1px_white] select-none pointer-events-none"
             >
               Street <br /> & Culture
-            </motion.h1>
-            {/* Main Text Layer */}
+            </motion.span>
+            {/* Main Text Layer: the one h1 on the page */}
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}

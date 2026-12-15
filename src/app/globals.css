@@ -69,6 +69,12 @@
   .community-strip:hover {
     animation-play-state: paused;
   }
+
+  /* Stop the strip while a keyboard user is on one of its photos. Kept as its own rule so a
+     browser that does not know :has() still gets the hover rule above. */
+  .community-strip:has(:focus-visible) {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes marquee {

@@ -54,7 +54,8 @@ describe("AccountView", () => {
     expect(within(row).getByText("#ABCD1234")).toBeInTheDocument();
     expect(within(row).getByText("pending")).toBeInTheDocument();
     expect(within(row).getByText("C • Corduroy Black 01 (M) x 2")).toBeInTheDocument();
-    expect(within(row).getByText("C • BLACK ACID WASH 01 x 1")).toBeInTheDocument();
+    // Old orders were saved with the all-caps name. They are shown in the shared casing.
+    expect(within(row).getByText("C • Black Acid Wash 01 x 1")).toBeInTheDocument();
     expect(within(row).getByText("₱1,598")).toBeInTheDocument();
     expect(screen.queryByText(/no orders yet/i)).not.toBeInTheDocument();
   });
